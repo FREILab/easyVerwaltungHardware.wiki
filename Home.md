@@ -167,7 +167,7 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
 * **Konnektivität:** Integration einer stabilen WLAN-Anbindung zur Kommunikation mit der easyVerwaltung API.
 * **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/machine-node/production/`.
 
-**[Detaillierte Dokumentation des Machine Nodes (Externer Link)]**
+**[Detaillierte Dokumentation des Machine Nodes](https://github.com/FREILab/easyVerwaltungHardware/wiki/Machine-Node:-Dokumentation-&-Entwicklung)**
 
 ## Smart Terminal (Mittlere Komplexität)
 Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezifische Werkstattbereiche.
