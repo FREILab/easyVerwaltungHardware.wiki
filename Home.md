@@ -4,7 +4,7 @@ Willkommen im zentralen Wiki für das Hardware-Ökosystem der easyVerwaltung. Di
 
 ---
 
-## Einleitung & Geltungsbereich (Scope)
+## 1. Einleitung & Geltungsbereich (Scope)
 
 ### Zentralisierungsvision
 Die Vision dieses Projekts ist die vollständige technische Überarbeitung und Vereinheitlichung aller "schlauen" Hardware-Komponenten innerhalb des Vereins. Das Ziel ist es, die historisch gewachsenen Insellösungen durch eine standardisierte, modulare Infrastruktur zu ersetzen. 
@@ -31,3 +31,38 @@ Die Hardware der easyVerwaltung ist kein isoliertes System, sondern Teil einer C
 Da sich das Gesamtsystem in einer aktiven Entwicklungsphase befindet, existieren viele benötigte Schnittstellen (APIs) aktuell noch nicht oder nur in Entwurfsform. Eine enge, iterative Zusammenarbeit mit dem Backend-Team der easyVerwaltung ist daher zwingend erforderlich, um die REST-Schnittstellen auf beiden Seiten parallel zu entwickeln und zu validieren. 
 
 Für verbindliche Informationen zur Server-Infrastruktur und den verfügbaren API-Endpunkten ist die separate Dokumentation der easyVerwaltung-API zu konsultieren.
+
+# 2. Roadmap & Projektstatus
+
+Dieser Abschnitt bietet eine visuelle Übersicht über den aktuellen Reifegrad des Gesamtsystems sowie der einzelnen Hardware-Module. Ziel ist es, den Fortschritt transparent zu machen und gezielt zur Mitarbeit an offenen Punkten einzuladen.
+
+---
+
+## Makro-Roadmap: easyVerwaltung Hardware (Gesamtsystem)
+
+Die Makro-Roadmap zeigt die übergeordnete Entwicklung des Ökosystems.
+
+**Fortschritt: /TBD/
+
+
+
+---
+
+## Modul-Roadmaps
+
+Der Status der einzelnen Hardware-Plattformen im Detail.
+
+### Machine Node (Basis-Komplexität)
+/TBD/
+
+### Smart Terminal (Mittlere Komplexität)
+/TBD/
+
+### Main Terminal (Hohe Komplexität)
+/TBD/
+
+---
+
+## Call to Action: Hier wird Unterstützung benötigt
+
+/TBD/
