@@ -2,6 +2,12 @@
 
 Der 3D-Print Broker ist eine spezialisierte Ausprägung der Smart Terminals. Er fungiert als intelligente Vermittlungsschicht (Reverse Proxy) zwischen den Slicing-Clients (Notebooks) und der physischen 3D-Druckerflotte. Das System stellt sicher, dass Druckaufträge erst nach erfolgreicher Authentifizierung und Abrechnung via RFID an die Drucker freigegeben werden.
 
+## Navigation
+
+* [Home](Home.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
+* [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
+
 ---
 
 ## Funktionsprinzip: Der PrusaLink-Proxy
@@ -34,7 +40,8 @@ Das System folgt strikt den Architektur-Prinzipien der Containerisierung und Pro
 ### Kiosk-Frontend
 * **Technologie:** Moderne Web-App (HTML/JS/CSS), optimiert für Touch-Eingaben.
 * **Anzeige:** Kiosk-Modus ohne sichtbare OS-Elemente für maximale Immersion und Stabilität.
-* **Features:** * Echtzeit-Liste aller eingegangenen Jobs in der Staging-Area.
+* **Features:**
+    * Echtzeit-Liste aller eingegangenen Jobs in der Staging-Area.
     * Visuelle Vorschau (Thumbnails) direkt aus den G-Code-Metadaten.
     * Statusanzeige des Nutzerguthabens nach Karten-Scan.
 
@@ -69,6 +76,8 @@ Um die Wartbarkeit durch wechselnde Teams sicherzustellen, ist das Deployment ho
 ---
 
 ## Weiterführende Links
+* [Home](Home.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
 * [[PrusaLink Proxy-Spezifikation]]
 * [[UI-Styleguide für Smart Terminals]]
 * [[Setup-Anleitung: Docker-Compose für Print-Broker]]

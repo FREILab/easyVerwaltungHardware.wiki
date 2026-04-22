@@ -2,6 +2,13 @@
 
 Willkommen im zentralen Wiki für das Hardware-Ökosystem der easyVerwaltung. Dieses Dokument dient als verbindliche Wissensbasis für die Entwicklung, Wartung und Skalierung sämtlicher physischer Komponenten und deren gerätenaher Logik.
 
+## Navigation
+
+* [Home](Home.md)
+* [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+
 ---
 
 ## 1. Einleitung & Geltungsbereich (Scope)
@@ -121,7 +128,7 @@ Da die Geräte in direkter Nähe zu leistungsstarken Elektromotoren und Frequenz
 * **EMV-Maßnahmen:** Einsatz von Filtern, Schirmung und optimiertem Layer-Design auf den Platinen, um Fehlauslösungen durch induktive oder kapitive Einstreuungen (z. B. durch Anlaufen großer Maschinen) zu verhindern.
 * **Sicherer Zustand (Fail-Safe):** Bei Stromausfall oder Systemabsturz fallen alle Last-Relais automatisch in den geöffneten Zustand (Maschine aus), um unkontrollierte Wiederanläufe zu verhindern.
 
-# 5. Hardware-Entwicklung & Datenverwaltung
+# 4. Hardware-Entwicklung & Datenverwaltung
 
 Dieses Projekt folgt dem Grundsatz: Hardware ist Code. Um die langfristige Wartbarkeit durch wechselnde Supporter zu garantieren, werden alle physischen Design-Daten mit derselben Sorgfalt behandelt wie der Software-Quelltext. Dieses Wiki dient dabei als Wegweiser zu den technischen Quelldateien im Repository.
 
@@ -167,7 +174,7 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
 * **Konnektivität:** Integration einer stabilen WLAN-Anbindung zur Kommunikation mit der easyVerwaltung API.
 * **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/machine-node/production/`.
 
-**[Detaillierte Dokumentation des Machine Nodes](https://github.com/FREILab/easyVerwaltungHardware/wiki/Machine-Node:-Dokumentation-&-Entwicklung)**
+**[Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)**
 
 ## Smart Terminal (Mittlere Komplexität)
 Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezifische Werkstattbereiche.
@@ -176,7 +183,10 @@ Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezif
 * **Technische Basis:** Raspberry Pi Architektur (Docker-basiert).
 * **Produktionsdaten:** Gehäusezeichnungen und Hardware-Konfigurationslisten liegen unter `./hardware/smart-terminal/production/`.
 
-**[Detaillierte Dokumentation des Smart Terminals (Externer Link)]**
+**[Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)**
+
+Spezialisierte Ausprägung:
+* **3D-Print Broker:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
 
 ## Main Terminal (Hohe Komplexität)
 Das Main Terminal stellt die zentrale administrative Schnittstelle des Vereins dar.
@@ -185,7 +195,7 @@ Das Main Terminal stellt die zentrale administrative Schnittstelle des Vereins d
 * **Technische Basis:** Industrie-PC / x86-Plattform mit erweiterter Peripherie (Scanner, Drucker).
 * **Produktionsdaten:** Spezifikationen der verwendeten Industriekomponenten liegen unter `./hardware/main-terminal/production/`.
 
-**[Detaillierte Dokumentation des Main Terminals (Externer Link)]**
+**Detaillierte Dokumentation des Main Terminals: in Vorbereitung**
 
 ## Modulübergreifende Hardware-Vorgaben
 Unabhängig vom Modultyp müssen alle Hardware-Erweiterungen folgende Mindestanforderungen erfüllen:

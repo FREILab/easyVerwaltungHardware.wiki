@@ -2,6 +2,12 @@
 
 Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion mit Vereinsgeräten. Er ermöglicht die sichere Freischaltung von Maschinen basierend auf dem Mitgliedsstatus in der easyVerwaltung. Diese Seite dokumentiert den Aufbau des offiziellen DevKits und die technischen Spezifikationen für die Serie.
 
+## Navigation
+
+* [Home](Home.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+
 ---
 
 ## Sicherheitshinweise
@@ -93,6 +99,9 @@ Die NFC-Kommunikation und zeitkritische Signalerfassung erfolgen über die PIO-S
 ---
 
 ## Weiterführende Links
+* [Home](Home.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
 * [[Schaltpläne & Gerber-Files]]
 * [[Gehäuse-Vorlagen (STEP/STL)]]
 * [[API-Spezifikation für Hardware-Nodes]]
