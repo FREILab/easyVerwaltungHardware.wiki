@@ -29,8 +29,23 @@ Weitere Varianten können auf derselben technischen Basis ergänzt werden.
 
 ---
 
+## Software-Lifecycle-Standard (alle Smart-Terminals)
+
+Für alle Smart-Terminal-Varianten gilt derselbe Auslieferungsprozess:
+
+1. **Build in GitHub:** Container und SD-Image werden reproduzierbar in GitHub Actions gebaut.
+2. **Release-Artefakt:** Das Ergebnis ist ein versioniertes, flashbares `.img.zst` mit Prüfsumme.
+3. **Provisioning:** Beim ersten Start konfiguriert sich das Gerät über eine deklarative First-Boot-Datei.
+4. **OTA-Betrieb:** Applikationsupdates erfolgen über Container-Rollouts mit Health-Check und Rollback.
+5. **OS-Lifecycle:** Host-OS wird nur geplant und versioniert aktualisiert, nicht ad hoc im Feld.
+
+Details und konkrete Ausprägung sind auf der 3D-Print-Server-Seite dokumentiert.
+
+---
+
 ## Verknüpfte Seiten
 
 * Projektübersicht: [Home](Home.md)
+* Einstieg fuer neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
 * Dezentraler Knoten (Embedded): [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
 * Spezifische Terminal-Ausprägung: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
