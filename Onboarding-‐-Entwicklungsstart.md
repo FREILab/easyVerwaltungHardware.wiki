@@ -13,9 +13,9 @@ Diese Seite ist der praktische Einstieg fuer neue Supporter im Makerspace. Ziel:
 
 * Hardware-Repository (Code, Hardware, CI): https://github.com/FREILab/easyVerwaltungHardware
 * Wiki-Startseite: [Home](Home.md)
-* Machine Node Doku: [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
-* Smart Terminal Doku: [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
-* 3D-Print Terminal Doku: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+* Machine Node Doku: [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
+* Smart Terminal Doku: [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* 3D-Print Terminal Doku: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
 
 Wenn sich Repo-URLs aendern, gilt immer die in [Home](Home.md) verlinkte Hauptquelle.
 

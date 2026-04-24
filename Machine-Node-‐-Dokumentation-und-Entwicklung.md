@@ -5,9 +5,9 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
 ## Navigation
 
 * [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
 
 ---
 
@@ -101,9 +101,9 @@ Die NFC-Kommunikation und zeitkritische Signalerfassung erfolgen über die PIO-S
 
 ## Weiterführende Links
 * [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
 * [[Schaltpläne & Gerber-Files]]
 * [[Gehäuse-Vorlagen (STEP/STL)]]
 * [[API-Spezifikation für Hardware-Nodes]]

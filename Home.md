@@ -5,10 +5,10 @@ Willkommen im zentralen Wiki für das Hardware-Ökosystem der easyVerwaltung. Di
 ## Navigation
 
 * [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
 
 ---
 
@@ -76,7 +76,7 @@ Der Status der einzelnen Hardware-Plattformen im Detail.
 /TBD/
 
 Schneller Einstieg fuer neue Mitwirkende:
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
 
 # 3. Architektur-Prinzipien & Design-Entscheidungen
 
@@ -178,7 +178,7 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
 * **Konnektivität:** Integration einer stabilen WLAN-Anbindung zur Kommunikation mit der easyVerwaltung API.
 * **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/machine-node/production/`.
 
-**[Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)**
+**[Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)**
 
 ## Smart Terminal (Mittlere Komplexität)
 Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezifische Werkstattbereiche.
@@ -187,10 +187,10 @@ Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezif
 * **Technische Basis:** Raspberry Pi Architektur (Docker-basiert).
 * **Produktionsdaten:** Gehäusezeichnungen und Hardware-Konfigurationslisten liegen unter `./hardware/smart-terminal/production/`.
 
-**[Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)**
+**[Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)**
 
 Spezialisierte Ausprägung:
-* **3D-Print Broker:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server:-Dokumentation-&-Entwicklung.md)
+* **3D-Print Broker:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
 
 ## Main Terminal (Hohe Komplexität)
 Das Main Terminal stellt die zentrale administrative Schnittstelle des Vereins dar.

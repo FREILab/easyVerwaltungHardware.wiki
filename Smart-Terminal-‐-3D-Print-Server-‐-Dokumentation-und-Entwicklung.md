@@ -5,9 +5,9 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung der Smart Terminals. Er 
 ## Navigation
 
 * [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node:-Dokumentation-&-Entwicklung.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
 
 ---
 
@@ -435,8 +435,8 @@ Regeln:
 
 ## Weiterführende Links
 * [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding:-Entwicklungsstart.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal:-Dokumentation-&-Entwicklung.md)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
 * [[PrusaLink Proxy-Spezifikation]]
 * [[UI-Styleguide für Smart Terminals]]
 * [[Setup-Anleitung: Docker-Compose für Print-Broker]]
