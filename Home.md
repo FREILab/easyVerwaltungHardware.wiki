@@ -6,6 +6,7 @@ Willkommen im zentralen Wiki für das Hardware-Ökosystem der easyVerwaltung. Di
 
 * [Home](Home.md)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
 * [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
 * [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
 * [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)

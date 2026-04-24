@@ -6,6 +6,7 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung der Smart Terminals. Er 
 
 * [Home](Home.md)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
 * [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
 * [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
 
@@ -22,15 +23,11 @@ Um den Workflow für die Nutzer so nahtlos wie möglich zu gestalten, agiert der
 
 ---
 
-## Hardware-Spezifikationen
+## DevKit-Hinweis
 
-Aufgrund der hohen Anforderungen an die Responsiveness und die parallele Verarbeitung mehrerer Druck-Streams ist die Hardware-Wahl kritisch.
+Die kompakten DevKit-Details (Bildbeschreibung, Architekturbild, Komponentenliste) sind zentral gepflegt auf:
 
-### Zentralkomponenten
-* **Recheneinheit:** Raspberry Pi 4 (4GB RAM) oder Pi 5 für verzögerungsfreie UI-Interaktionen und schnelles File-Handling.
-* **Display:** Hochwertiges 5" bis 7" kapazitives Touch-Display (min. 800x480px) mit hoher Bildwiederholrate für ein flüssiges Bediengefühl.
-* **RFID-Reader:** USB-Industriestandard zur schnellen und zuverlässigen Identifikation der Mitgliedskarten.
-* **Kühlung:** Aktive Kühlung, um thermisches Drosseln (Throttling) bei intensiven Rechenoperationen im 24/7-Betrieb zu verhindern.
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
 
 ---
 
