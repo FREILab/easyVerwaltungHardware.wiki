@@ -4,11 +4,11 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 
 ## Navigation
 
-* [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
+* [Home](Home)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
 
 ---
 
@@ -40,14 +40,14 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 
 Die konkreten DevKit-Informationen (Bildbeschreibung, Architekturbild, Komponentenliste) sind zentral gepflegt unter:
 
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
 
 ---
 
 ## Weiterfuehrende Links
 
-* [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
+* [Home](Home)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)

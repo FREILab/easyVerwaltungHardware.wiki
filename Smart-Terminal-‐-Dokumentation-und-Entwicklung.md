@@ -14,7 +14,7 @@ Das Smart Terminal ist die modulare Mittelstufe zwischen dem einfachen Machine N
 
 ## Geplante Ausprägungen
 
-* **3D-Print Broker & Accounting:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
+* **3D-Print Broker & Accounting:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
 
 Weitere Varianten können auf derselben technischen Basis ergänzt werden.
 
@@ -45,8 +45,8 @@ Details und konkrete Ausprägung sind auf der 3D-Print-Server-Seite dokumentiert
 
 ## Verknüpfte Seiten
 
-* Projektübersicht: [Home](Home.md)
-* DevKit-Uebersicht: [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
-* Einstieg fuer neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
-* Dezentraler Knoten (Embedded): [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
-* Spezifische Terminal-Ausprägung: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung.md)
+* Projektübersicht: [Home](Home)
+* DevKit-Uebersicht: [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
+* Einstieg fuer neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+* Dezentraler Knoten (Embedded): [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
+* Spezifische Terminal-Ausprägung: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)

@@ -4,11 +4,11 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung der Smart Terminals. Er 
 
 ## Navigation
 
-* [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung.md)
+* [Home](Home)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
+* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
 
 ---
 
@@ -27,7 +27,7 @@ Um den Workflow für die Nutzer so nahtlos wie möglich zu gestalten, agiert der
 
 Die kompakten DevKit-Details (Bildbeschreibung, Architekturbild, Komponentenliste) sind zentral gepflegt auf:
 
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal.md)
+* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
 
 ---
 
@@ -431,9 +431,9 @@ Regeln:
 ---
 
 ## Weiterführende Links
-* [Home](Home.md)
-* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart.md)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung.md)
+* [Home](Home)
+* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
 * [[PrusaLink Proxy-Spezifikation]]
 * [[UI-Styleguide für Smart Terminals]]
 * [[Setup-Anleitung: Docker-Compose für Print-Broker]]
