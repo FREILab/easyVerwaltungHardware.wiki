@@ -23,10 +23,12 @@ Wenn sich Repo-URLs aendern, gilt immer die in [Home](Home) verlinkte Hauptquell
 
 ## 2) Tooling auf dem Laptop
 
+Alle hier genannten Tools sind kostenlos und laufen auf Windows, macOS und Linux.
+
 Pflicht:
-* Git
+* Git (Kommandozeile oder ein Client wie GitHub Desktop)
 * VS Code
-* Docker Desktop (oder Docker Engine)
+* Docker Desktop (oder eine andere Docker-Engine)
 
 VS Code Extensions:
 * PlatformIO IDE (fuer RP2040 Firmware)

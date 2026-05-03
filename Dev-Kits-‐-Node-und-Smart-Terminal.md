@@ -22,27 +22,27 @@ Kompakter Laboraufbau auf isolierender Grundplatte mit klarer Trennung in zwei Z
 
 ### Architektur-Bild
 
-```mermaid
-flowchart LR
-  U[RFID Karte] --> R[NFC Reader]
-  R --> C[Pico W Controller]
-  C --> A[easyVerwaltung API]
-  C --> D[OLED Display]
-  C --> L[Status LEDs]
-  C --> K[Relais Treiber]
-  K --> M[Maschine / Last]
-```
+/TBD/
 
 ### Komponenten
 
-| Kategorie | Komponente | Zweck |
+| Kategorie | Komponente | Details |
 | :--- | :--- | :--- |
-| Controller | Raspberry Pi Pico W | Hauptsteuerung, WLAN |
-| Identifikation | NFC-Reader | Karten-Scan |
-| Anzeige | 0.96" OLED (I2C) | Nutzer-Feedback |
-| Schalten | Relais + Treiberstufe | Lastfreigabe |
-| Versorgung | 24V Versorgung + Buck | 5V/3.3V Logikspannung |
-| Schutz | Hardware-Watchdog | Auto-Recovery bei Haengern |
+| **Stromversorgung & Schutz** | Printtrafo | 1 VA, 24 V, 42 mA, RM 20 mm |
+| | Brückengleichrichter | 80 V, 5 A |
+| | Elektrolytkondensator (Elko) | Radial, 1.000 µF, 50 V |
+| | DC/DC-Wandler (5 V) | TSR 1E, 1 A, 7-36/5.0 VDC |
+| | DC/DC-Wandler (3,3 V) | R-78, 4,5-36 Vin, 3,3 Vout, 1000 mA |
+| | Sicherungshalter | SCI 5x20 mm, Kabelmontage |
+| **Mikrocontroller** | Zentraleinheit | Raspberry Pi Pico 2 WH (RP235x, WiFi, microUSB) |
+| **Sensorik & Eingabe** | RFID/NFC-Modul | PN532 (UART / I2C / SPI), inkl. Karte & Dongle |
+| | Bedienelemente | 5x Tastermodul (bunte Drucktaster) |
+| **Anzeige & Akustik** | Display | 0.91" 128x32 OLED Modul (weiß), I2C Interface |
+| | LED-Ring | NeoPixel Ring mit 12 WS2812 5050 RGB LEDs |
+| | Signalgeber | Aktiver Buzzer 3,3 V - 5 V (10 Stück) |
+| **Aktorik (Schaltmodule)** | Relais (2-Kanal) | Soldered Modul, 30 V DC / 250 V AC, 10 A |
+| | Relais (4-Kanal) | Low-Level Trigger Modul, 3.3 V / 3 V |
+| **Signalverarbeitung** | Pegelwandler | I2C Level Konverter, 3.3 V - 5 V, bidirektional, 2-Kanal |
 
 ---
 
@@ -57,29 +57,21 @@ Interaktiver Kiosk-Aufbau mit Touch-Display, RFID-Eingabe und Docker-Services au
 
 ### Architektur-Bild
 
-```mermaid
-flowchart LR
-  N[Nutzer] --> T[Touch UI im Kiosk]
-  N --> X[RFID Reader]
-  T --> S[UI Service]
-  X --> S
-  S --> Q[Queue / Session Service]
-  Q --> B[easyVerwaltung Backend]
-  Q --> P[PrusaLink / Zielsystem]
-  S --> G[Device Agent]
-  G --> B
-```
+/TBD/
 
 ### Komponenten
 
-| Kategorie | Komponente | Zweck |
+| Kategorie | Komponente | Details |
 | :--- | :--- | :--- |
-| Recheneinheit | Raspberry Pi 4/5 | Host fuer Kiosk und Container |
-| Anzeige | 5"-7" Touch-Display | Bedienoberflaeche |
-| Identifikation | USB-RFID Reader | Authentifizierung |
-| Runtime | Docker + Compose | Isolierte Services |
-| Software | UI, Queue, Accounting, Device-Agent | Betriebslogik |
-| Betrieb | Aktive Kuehlung + SD-Image | Stabiler 24/7-Einsatz |
+| **Recheneinheit & Kühlung** | Raspberry Pi 5 | Deutlicher Performance-Schub für ein flüssiges UI-Erlebnis. |
+| | Pi 5 Active Cooler | Absolut notwendig für den thermisch stabileren 24/7-Betrieb des Pi 5. |
+| | Offizielles USB-C Netzteil (27W) | Stellt sicher, dass Pi 5 und alle Peripheriegeräte (NFC, LED, Display) genug Strom bekommen. |
+| **Anzeige & Interaktion** | 5" DSI Capacitive Touch Display | Hochauflösend (720x1280), IPS-Panel mit Optical Bonding für beste Blickwinkel und Kontraste ohne Lufteinschluss. |
+| | PN532 NFC-Modul | Für die Autorisierung der Nutzer am Terminal. |
+| | NeoPixel Ring (12 LEDs) | Status-Visualisierung (z.B. Standby-Atmen, Lade-Animation). |
+| | Aktiver Buzzer | Akustische Rückmeldung für Tastendruck oder Fehler. |
+| **Systemkomponenten** | I2C Pegelwandler | Zur sauberen Trennung/Anpassung der 3,3V-Logik des Pi 5 an 5V-Komponenten (Buzzer/LED-Ring). |
+| | MicroSD-Karte (32GB+) | Für das Betriebssystem und die Broker-Software. |
 
 ---
 
