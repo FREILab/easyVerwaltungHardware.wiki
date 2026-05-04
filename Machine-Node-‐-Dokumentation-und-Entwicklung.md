@@ -1,4 +1,7 @@
 # Machine Node: Dokumentation & Entwicklung
+<a href="https://github.com/user-attachments/assets/2bc81965-a61b-480e-861d-2d4ca1b6df5a">
+  <img src="https://github.com/user-attachments/assets/2bc81965-a61b-480e-861d-2d4ca1b6df5a" alt="node" width="600" />
+</a>
 
 Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung von Vereinsmaschinen.
 
