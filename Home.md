@@ -30,4 +30,5 @@ Die Dokumentation ist in thematische Bereiche gegliedert, um einen schnellen Zug
 ### Projektmanagement
 
 *   **[Roadmap & Projektstatus](Roadmap)**: Einblick in den aktuellen Fortschritt und offene Aufgaben.
+*   **Migrationspfad**: Von der alten RFID-Box zur neuen Machine-Node-Architektur — siehe [Machine Node](Machine-Node-‐-Dokumentation-und-Entwicklung#migrationspfad-von-der-alten-rfid-box-zum-machine-node).
 

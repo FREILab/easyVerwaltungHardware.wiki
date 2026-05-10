@@ -42,9 +42,22 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
 *   **Kernaufgabe:** Authentifizierung via RFID, Schalten von Lasten (Relais) und Überwachung des Maschinenzustands (Präsenzerkennung).
 *   **Technische Basis:** RP2040-Architektur (C++ / PlatformIO). Die Nutzung der PIO-Einheiten (Programmable I/O) ermöglicht eine präzise, jitterfreie Ansteuerung der Peripherie und entlastet den Hauptprozessor für die Netzwerkkommunikation.
 *   **Konnektivität:** Integration einer stabilen WLAN-Anbindung zur Kommunikation mit der easyVerwaltung API.
-*   **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/machine-node/production/`.
+*   **Aktueller Stand:** 
+  * **PoC (ESP32):** `hardware/RFIDBOX_Poc/` — KiCad-Schaltplan, CAD-Daten, BOM für die bestehende RFID-Box
+  * **Machine Node (RP2040):** In Entwicklung — Custom PCB mit 230V-Relais, Hutschienenmontage
+*   **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/[Modul-Name]/production/`.
 
 **[Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)**
+
+### Migrationspfad: Von der alten RFID-Box zum Machine Node
+
+Die Entwicklung erfolgt in drei Phasen:
+
+1. **RFIDBOX_PoC** (✅ abgeschlossen) — PlatformIO-Migration der alten ESP32-RFID-Box. Gleiche Hardware, modernes Build-System.
+2. **Neue API** (🔄 in Arbeit) — Umstellung von `GET /machine_try_login/{token}/...` auf `POST /api/service/machine/login` mit JSON-Payload und Service-Token im Header.
+3. **MachineNodes** (🔄 in Arbeit) — Neue RP2040-Architektur mit PN532-Reader, OTA-Updates und modularem C++-Code.
+
+Details zum Migrationspfad: [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
 
 ## Smart Terminal (Mittlere Komplexität)
 Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezifische Werkstattbereiche.
