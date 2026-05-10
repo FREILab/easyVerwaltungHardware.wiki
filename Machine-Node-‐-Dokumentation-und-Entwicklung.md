@@ -148,7 +148,7 @@ Statt einer IP-Adresse wird jetzt ein **auflösbarer Hostname** verwendet:
 #define SERVER_IP "192.168.178.79"
 
 // NEU (auflösbarer Hostname)
-#define SERVER_HOST "easyverwaltung.freilab.local"
+#define SERVER_HOST "dashboard.intern"
 ```
 
 **Vorteile:**
@@ -167,7 +167,7 @@ Statt einer IP-Adresse wird jetzt ein **auflösbarer Hostname** verwendet:
 Jede Box bekommt in ihrer `secret.h`:
 ```cpp
 // Server-Hostname (DNS/mDNS) — bei Server-Umzug nur hier ändern
-#define SERVER_HOST "easyverwaltung.freilab.local"
+#define SERVER_HOST "dashboard.intern"
 
 // Optional: Fallback-IP falls DNS nicht verfügbar
 // #define SERVER_IP_FALLBACK "192.168.178.79"
