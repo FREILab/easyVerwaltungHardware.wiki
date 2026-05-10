@@ -1,4 +1,7 @@
 # Smart Terminal: 3D-Print Broker & Accounting
+<a href="https://github.com/user-attachments/assets/c9b2d8f4-cd42-4aed-8d4b-dfb37e9982b9">
+  <img src="https://github.com/user-attachments/assets/c9b2d8f4-cd42-4aed-8d4b-dfb37e9982b9" alt="3DPrint" width="600" />
+</a>
 
 Der 3D-Print Broker ist eine spezialisierte Ausprägung der Smart Terminals. Er fungiert als intelligente Vermittlungsschicht (Reverse Proxy) zwischen den Slicing-Clients (Notebooks) und der physischen 3D-Druckerflotte. Das System stellt sicher, dass Druckaufträge erst nach erfolgreicher Authentifizierung und Abrechnung via RFID an die Drucker freigegeben werden.
 
