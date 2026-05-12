@@ -1,41 +1,33 @@
 # Roadmap & Projektstatus
 
-Dieser Abschnitt bietet eine visuelle Übersicht über den aktuellen Reifegrad des Gesamtsystems sowie der einzelnen Hardware-Module. Ziel ist es, den Fortschritt transparent zu machen und gezielt zur Mitarbeit an offenen Punkten einzuladen.
+Übersicht über den aktuellen Reifegrad des Gesamtsystems und der einzelnen Hardware-Module.
 
 ---
 
-## Makro-Roadmap: easyVerwaltung Hardware (Gesamtsystem)
-
-Die Makro-Roadmap zeigt die übergeordnete Entwicklung des Ökosystems.
-
-**Fortschritt: Phase 1 (Foundation) — aktiv**
+## Gesamtsystem
 
 | Phase | Status | Beschreibung |
 |-------|--------|-------------|
 | **Phase 0: Legacy** | ✅ Abgeschlossen | Alte RFID-Box (ESP32, Arduino IDE, MFRC522, proprietäre API) |
-| **Phase 1: Foundation** | 🔄 Aktiv | PlatformIO-Migration, neues API-Design, PoC läuft |
+| **Phase 1: Foundation** | 🔄 Aktiv | PlatformIO-Migration, OTA, Hostname-Migration, neue API |
 | **Phase 2: Modularisierung** | 📋 Geplant | MachineNodes mit RP2040, lib/ProjectAPI, OTA-Fleet-Management |
 | **Phase 3: Skalierung** | 📋 Geplant | Multi-Node-Flotte, Smart-Terminal-Integration, CI/CD |
 
 ---
 
-## Modul-Roadmaps
-
-Der Status der einzelnen Hardware-Plattformen im Detail.
-
-### Machine Node (Basis-Komplexität)
+## Machine Node
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
-| Legacy RFID-Box (ESP32) | ✅ Abgeschlossen | Altes System mit MFRC522, Arduino IDE, HTTP-GET-Auth |
-| PoC: PlatformIO-Migration | ✅ Abgeschlossen | Code in `firmware/projects/RFIDBOX_PoC/`, läuft auf ESP32 |
-| OTA-Integration (alte Boxen) | ✅ Abgeschlossen | `ArduinoOTA` in RFIDBOX_PoC integriert, alle Nodes haben eigenen OTA-Hostname |
-| IP → Hostname-Migration | ✅ Abgeschlossen | `SERVER_IP` → `SERVER_HOST` in allen Boxen; Voraussetzung für API-Migration |
-| Neue API — erste Box migrieren | 🎯 Nächster Schritt | Eine alte Box von alter GET-API auf `POST /api/service/machine/login` umstellen |
-| MachineNodes (RP2040) — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst in `firmware/projects/MachineNodes/` |
+| Legacy RFID-Box (ESP32) | ✅ Abgeschlossen | ESP32 + MFRC522, Arduino IDE, HTTP-GET-Auth |
+| PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFIDBOX_PoC/`, Secrets getrennt, CI/CD-fähig |
+| OTA-Integration | ✅ Abgeschlossen | `ArduinoOTA` aktiv, jeder Node hat eigenen OTA-Hostname |
+| IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
+| Neue API — erste Box | 🎯 Nächster Schritt | `tryLoginID()` durch `POST /api/service/machine/login` ersetzen |
+| MachineNodes — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
-### Smart Terminal (Mittlere Komplexität)
+## Smart Terminal
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
@@ -44,7 +36,7 @@ Der Status der einzelnen Hardware-Plattformen im Detail.
 | Docker-Stack-Design | 📋 Geplant | Proxy, Accounting, UI, Device-Agent |
 | SD-Image-Build | 📋 Geplant | pi-gen-basiertes Image mit Kiosk-Modus |
 
-### Main Terminal (Hohe Komplexität)
+## Main Terminal
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
@@ -52,63 +44,55 @@ Der Status der einzelnen Hardware-Plattformen im Detail.
 
 ---
 
-## Migrationspfad: Von der alten RFID-Box zur neuen Architektur
+## Arbeitspakete & Abhängigkeiten
 
-### Ausgangslage (Legacy)
-Die alte RFID-Box (`RFID-Box-3D`) basiert auf:
-- **ESP32 Dev1** mit MFRC522 RFID-Reader
-- **Arduino IDE** (`.ino`-Datei)
-- **Alte API**: `GET /machine_try_login/{token}/{name}/{id}/{uid}`
-- Authentifizierungs-Token in der URL (unsicher)
-- Kein strukturiertes Session-Management
+🟡 = sofort anpackbar &nbsp;·&nbsp; ✅ = abgeschlossen &nbsp;·&nbsp; gestrichelt = Erfahrung/Wissen fließt rüber
 
-### Schritt 1: PlatformIO-Migration (✅ abgeschlossen)
-Der Code wurde nach PlatformIO migriert (`firmware/projects/RFIDBOX_PoC/`):
-- `platformio.ini` mit automatischen Dependency-Management
-- Trennung von Secrets (`secret.h`) und Konfiguration (`settings.h`)
-- CI/CD-fähig durch GitHub-Build-Flags
-- Gleiche Hardware (ESP32 + MFRC522) — kein Umbau nötig
+```mermaid
+flowchart LR
 
-### Schritt 2a: OTA + Hostname (✅ abgeschlossen)
-Beide Änderungen waren Voraussetzung für die API-Migration:
-- **OTA (`ArduinoOTA`)** in RFIDBOX_PoC integriert — alle Boxen können jetzt Over-the-Air aktualisiert werden; jeder Node hat eigenen OTA-Hostname
-- **`SERVER_IP` → `SERVER_HOST`** — Boxen verbinden sich per Hostname statt hardcoded IP; Server-Wechsel braucht keinen Reflash mehr
+    subgraph esp32["⚙️ Alte Box · ESP32"]
+        direction LR
+        ota["✅ OTA + Hostname"]
+        api1["🟡 API-Migration\neine Box"]
+        heart["Heartbeat-Modus"]
+        fleet["Alle Boxen\nmigrieren"]
+        manifest["Manifest-Server\naufsetzen"]
+        pullota["Pull-OTA\nRollout"]
+        ota --> api1 --> heart --> fleet --> manifest --> pullota
+    end
 
-### Schritt 2b: Neue API — erste Box (🎯 nächster Schritt)
-Die neue API (`embedded-machine-client-requirements.md`) ist spezifiziert. Nächste Aktion: **eine alte Box** von der GET-API auf die neue REST-API umstellen:
-- **`POST /api/service/machine/login`** — JSON-basiert, mit Service-Token im Header
-- **Heartbeat-Modus** für Dauersessions (z. B. Lasercutter)
-- **Single-Modus** für einmalige Aktionen (z. B. Türöffnung)
-- Sicher: Token im Header, nicht in der URL
-- Klare Fehlercodes (`QUALIFICATION_MISSING`, `SESSION_TIMEOUT`, etc.)
+    subgraph picow["🆕 Machine Node · Pico W"]
+        direction LR
+        devkit["🟡 Dev-Kit aufbauen\nPico W + PN532"]
+        fwbase["Firmware-Grundgerüst\nWiFi · RFID · States"]
+        apiclient["API-Client\neasyVerwaltung"]
+        pcb["Custom PCB\nDesign + Fertigung"]
+        devkit --> fwbase --> apiclient --> pcb
+    end
 
-### Schritt 3: MachineNodes (🔄 in Arbeit)
-Die neue Architektur (`firmware/projects/MachineNodes/`) setzt auf:
-- **RP2040 (Pico W / Pico 2 WH)** als Zielplattform
-- **Modularer C++-Code** mit klarer Trennung:
-  - `RFIDNode` — Zustandsmaschine und Kernlogik
-  - `Pn532Reader` — RFID-Hardware-Abstraktion (PN532 via I2C)
-  - `LegacyApiClient` — Übergangs-API-Client (alte API)
-  - `OtaUpdateManager` — OTA-Update-Infrastruktur
-- **ArduinoJson** für saubere JSON-Kommunikation
-- **lib/ProjectAPI** als gemeinsame API-Bibliothek
+    subgraph st["🖥️ Smart Terminal · Raspberry Pi"]
+        direction LR
+        stkit["🟡 Dev-Kit aufbauen\nRaspberry Pi"]
+        docker["Docker Stack\nimplementieren"]
+        image["SD-Image Build\npi-gen"]
+        stkit --> docker --> image
+    end
 
-### Hardware-Entwicklung
-Parallel zur Firmware wird die Hardware weiterentwickelt:
-- **RFIDBOX_PoC** (`hardware/RFIDBOX_Poc/`): KiCad-Schaltplan, CAD-Daten, BOM
-- **Machine Node Custom PCB**: RP2040-basiert mit 230V-Relais, Hutschienenmontage
+    api1 -. "API-Erfahrung" .-> apiclient
+
+    style ota       fill:#22c55e,color:#fff,stroke:#16a34a
+    style api1      fill:#f59e0b,color:#fff,stroke:#d97706
+    style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
+    style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
+```
 
 ---
 
-## Call to Action: Hier wird Unterstützung benötigt
+## Geplante Hardware-Module
 
-### Aktuelle Aufgaben (Good First Issues)
-1. **Neue API — erste Box** — Den `tryLoginID()` in einer alten Box durch `POST /api/service/machine/login` ersetzen (REST/JSON, Token im Header)
-2. **Heartbeat-Logik** — Den Continuous-Server-Check durch den neuen Heartbeat-Mechanismus ersetzen
-3. **OTA Fleet** — Manifest-Server aufsetzen und ersten Pull-OTA-Rollout durchführen
+* **RFID-Schrank-/Schublade-Steuerungsmodul** — Kompaktes RFID-Modul zur Authentifizierung und automatisierten Öffnung von Schränken und Schubladen. Ähnlich wie der Machine Node, aber spezialisiert auf Elektroschlösser.
 
-### Geplante Hardware-Module
-* **RFID-Schrank-/Schublade-Steuerungsmodul** – Ein kompaktes RFID-Modul zur Authentifizierung und automatisierten Öffnung von Schränken und Schubladen. Ähnlich wie der Machine Node, aber spezialisiert auf Elektroschlösser und Zugangsverriegelung.
+---
 
-Schneller Einstieg fuer neue Mitwirkende:
-* [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+Schneller Einstieg für neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
