@@ -29,8 +29,10 @@ Der Status der einzelnen Hardware-Plattformen im Detail.
 |-------------|--------|---------|
 | Legacy RFID-Box (ESP32) | ✅ Abgeschlossen | Altes System mit MFRC522, Arduino IDE, HTTP-GET-Auth |
 | PoC: PlatformIO-Migration | ✅ Abgeschlossen | Code in `firmware/projects/RFIDBOX_PoC/`, läuft auf ESP32 |
-| MachineNodes (RP2040) | 🔄 In Entwicklung | Neues modulares System in `firmware/projects/MachineNodes/` |
-| Neue API (REST/JSON) | 🔄 In Entwicklung | `POST /api/service/machine/login` + Heartbeat-Mechanismus |
+| OTA-Integration (alte Boxen) | ✅ Abgeschlossen | `ArduinoOTA` in RFIDBOX_PoC integriert, alle Nodes haben eigenen OTA-Hostname |
+| IP → Hostname-Migration | ✅ Abgeschlossen | `SERVER_IP` → `SERVER_HOST` in allen Boxen; Voraussetzung für API-Migration |
+| Neue API — erste Box migrieren | 🎯 Nächster Schritt | Eine alte Box von alter GET-API auf `POST /api/service/machine/login` umstellen |
+| MachineNodes (RP2040) — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst in `firmware/projects/MachineNodes/` |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
 ### Smart Terminal (Mittlere Komplexität)
@@ -38,6 +40,7 @@ Der Status der einzelnen Hardware-Plattformen im Detail.
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
 | 3D-Print-Broker-Spezifikation | ✅ Abgeschlossen | Vollständige Feature-Spezifikation inkl. UI/UX |
+| Dev-Kit aufbauen | 🔄 In Entwicklung | Raspberry Pi aufsetzen, Docker-Stack zum Laufen bringen |
 | Docker-Stack-Design | 📋 Geplant | Proxy, Accounting, UI, Device-Agent |
 | SD-Image-Build | 📋 Geplant | pi-gen-basiertes Image mit Kiosk-Modus |
 
@@ -66,8 +69,13 @@ Der Code wurde nach PlatformIO migriert (`firmware/projects/RFIDBOX_PoC/`):
 - CI/CD-fähig durch GitHub-Build-Flags
 - Gleiche Hardware (ESP32 + MFRC522) — kein Umbau nötig
 
-### Schritt 2: Neue API (🔄 in Arbeit)
-Die neue API (`embedded-machine-client-requirements.md`) definiert:
+### Schritt 2a: OTA + Hostname (✅ abgeschlossen)
+Beide Änderungen waren Voraussetzung für die API-Migration:
+- **OTA (`ArduinoOTA`)** in RFIDBOX_PoC integriert — alle Boxen können jetzt Over-the-Air aktualisiert werden; jeder Node hat eigenen OTA-Hostname
+- **`SERVER_IP` → `SERVER_HOST`** — Boxen verbinden sich per Hostname statt hardcoded IP; Server-Wechsel braucht keinen Reflash mehr
+
+### Schritt 2b: Neue API — erste Box (🎯 nächster Schritt)
+Die neue API (`embedded-machine-client-requirements.md`) ist spezifiziert. Nächste Aktion: **eine alte Box** von der GET-API auf die neue REST-API umstellen:
 - **`POST /api/service/machine/login`** — JSON-basiert, mit Service-Token im Header
 - **Heartbeat-Modus** für Dauersessions (z. B. Lasercutter)
 - **Single-Modus** für einmalige Aktionen (z. B. Türöffnung)
@@ -95,14 +103,9 @@ Parallel zur Firmware wird die Hardware weiterentwickelt:
 ## Call to Action: Hier wird Unterstützung benötigt
 
 ### Aktuelle Aufgaben (Good First Issues)
-1. **RFID-Box flashen und testen** — Die migrierte PoC-Firmware auf einem ESP32 testen
-2. **Neue API implementieren** — Den `tryLoginID()` durch die neue REST-API ersetzen
-3. **Heartbeat-Logik** — Den Continuous-Server-Check durch den neuen Heartbeat-Mechanismus ersetzen
-4. **OTA-Test** — Erste OTA-Updates mit dem Manifest-Server durchführen
-5. **DNS-Hostname statt Hardcoded-IP** — ✅ Umgesetzt: `SERVER_IP` → `SERVER_HOST` mit DNS-Resolution und Fallback-IP
-   - Ermöglicht Server-Upgrade ohne Reflash aller Nodes
-   - Implementiert in RFIDBOX_PoC und MachineNodes
-   - Voraussetzung für OAT-Rollout
+1. **Neue API — erste Box** — Den `tryLoginID()` in einer alten Box durch `POST /api/service/machine/login` ersetzen (REST/JSON, Token im Header)
+2. **Heartbeat-Logik** — Den Continuous-Server-Check durch den neuen Heartbeat-Mechanismus ersetzen
+3. **OTA Fleet** — Manifest-Server aufsetzen und ersten Pull-OTA-Rollout durchführen
 
 ### Geplante Hardware-Module
 * **RFID-Schrank-/Schublade-Steuerungsmodul** – Ein kompaktes RFID-Modul zur Authentifizierung und automatisierten Öffnung von Schränken und Schubladen. Ähnlich wie der Machine Node, aber spezialisiert auf Elektroschlösser und Zugangsverriegelung.

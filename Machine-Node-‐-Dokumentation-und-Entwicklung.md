@@ -81,56 +81,31 @@ Die ursprüngliche RFID-Box für die 3D-Drucker:
 - Alte API: `GET /machine_try_login/{token}/{name}/{id}/{uid}`
 - Token in der URL, kein JSON, kein Session-Management
 
-### Phase 1: PlatformIO-PoC (`RFIDBOX_PoC` — läuft)
-Migration zu PlatformIO bei gleichbleibender Hardware:
+### Phase 1: PlatformIO-PoC + OTA + Hostname (`RFIDBOX_PoC` — abgeschlossen)
+Migration zu PlatformIO und Infrastruktur-Grundlagen für die API-Migration:
 - `platformio.ini` mit automatischen Dependencies
 - Trennung von Secrets und Konfiguration
 - CI/CD-fähig (GitHub Build Flags)
-- **Gleiche API** wie Legacy — nur Build-System modernisiert
+- **`ArduinoOTA` integriert** — alle Boxen sind OTA-updatebar; jeder Node hat eigenen Hostname (`rfidbox-01`, `tuer-01`, etc.)
+- **`SERVER_IP` → `SERVER_HOST`** — DNS-Auflösung statt hardcoded IP; kein Reflash bei Server-Wechsel
 - Hardware unverändert: ESP32 + MFRC522
 
-### Phase 2: Neue API + Heartbeat (in Arbeit)
-Die neue API ist spezifiziert in `docs/reference/embedded-machine-client-requirements.md`:
-- **`POST /api/service/machine/login`** — JSON-Request, Service-Token im Header
-- **Heartbeat-Modus**: Regelmäßige Sessions-Verlängerung
-- **Single-Modus**: Einmalige Freigabe ohne Session
-- Sicher: Kein Token in URLs, keine Secrets in Logs
-- Klare Fehlercodes: `QUALIFICATION_MISSING`, `SESSION_TIMEOUT`, etc.
+### Phase 2: Neue API — erste Box migrieren (nächster Schritt 🎯)
+Eine alte RFID-Box (ESP32 + RFIDBOX_PoC) wird auf die easyVerwaltung-API umgestellt. Konkrete Schritte:
+- **`tryLoginID()` ersetzen** durch `POST /api/service/machine/login` (JSON, Service-Token im Header)
+- **Heartbeat-Modus** implementieren — kontinuierlicher Server-Check über die neue API statt eigenem Polling
+- **Single-Modus** für Boxen mit `auth_onetime`
+
+Die neue API ist spezifiziert in `docs/reference/embedded-machine-client-requirements.md`.
 
 ### Phase 3: MachineNodes (in Entwicklung)
 Neue Architektur für RP2040 (Pico W / Pico 2 WH):
+- **Dev-Kit aufbauen** — Pico W mit PN532 verdrahten und Firmware-Grundgerüst zum Laufen bringen
 - **Modularer Aufbau**: RFIDNode-Klasse, Pn532Reader, ApiClient
 - **PN532 via I2C** statt MFRC522 (mehr Features, weniger Pins)
 - **ArduinoJson** für API-Kommunikation
 - **OTA-Update-Manager** für Fleet-Management
 - **Custom PCB** mit 230V-Relais und Hutschienenmontage
-
----
-
-## API-Integration
-
-### Aktuell (PoC)
-```cpp
-// Alte API: Token in URL, HTTP GET
-String url = "http://" + String(SERVER_HOST) 
-           + "/machine_try_login/" + AUTHENTICATION_TOKEN 
-           + "/" + MACHINE_NAME + "/" + MACHINE_ID + "/" + uid;
-http.GET();
-```
-
-### Ziel (neue API)
-```cpp
-// Neue API: JSON-Payload, Token im Header
-POST /api/service/machine/login
-X-Service-Token: <token>
-Content-Type: application/json
-
-{
-  "serviceId": "svc_lathe_01",
-  "rfid": "04AABBCCDD11",
-  "mode": "heartbeat"
-}
-```
 
 ---
 
@@ -157,21 +132,33 @@ Statt einer IP-Adresse wird jetzt ein **auflösbarer Hostname** verwendet:
 - Fallback auf IP möglich falls DNS nicht verfügbar
 - Einheitlich in RFIDBOX_PoC und MachineNodes
 
-### Umsetzung
-1. **`SERVER_IP` → `SERVER_HOST`** in `secret.h` und `secret.h.example`
-2. **mDNS-Resolver** im `main.cpp` (ESP32 unterstützt `mdns`-Bibliothek)
-3. **Fallback-Logik**: Wenn Hostname nicht aufgelöst werden kann → direkte IP als Fallback
-4. **Dokumentation** im Wiki aktualisieren
+### Umsetzung (✅ abgeschlossen)
+- **`SERVER_IP` → `SERVER_HOST`** in `secret.h` umgestellt
+- **`ArduinoOTA`** aktiviert; alle Boxen haben eigenen OTA-Hostname in `platformio.ini`
+- Voraussetzung für API-Migration erfüllt
 
 ### Konfiguration pro Node
-Jede Box bekommt in ihrer `secret.h`:
-```cpp
-// Server-Hostname (DNS/mDNS) — bei Server-Umzug nur hier ändern
-#define SERVER_HOST "dashboard.intern"
+Jede Box wird über ein eigenes PlatformIO-Environment in `platformio.ini` konfiguriert. Dort sind Maschinenname, Machine-ID, OTA-Hostname und der Auth-Typ festgelegt:
 
-// Optional: Fallback-IP falls DNS nicht verfügbar
-// #define SERVER_IP_FALLBACK "192.168.178.79"
+```ini
+[pair_lathe_01]
+extends = auth_permanent   ; Karte muss dauerhaft anliegen
+build_flags =
+    ${auth_permanent.build_flags}
+    -DMACHINE_NAME=\"lathe\"
+    -DMACHINE_ID=\"lathe-01\"
+    -DOTA_HOSTNAME=\"lathe-01\"
+
+[pair_door_01]
+extends = auth_onetime     ; einmaliges Einlesen reicht
+build_flags =
+    ${auth_onetime.build_flags}
+    -DMACHINE_NAME=\"tuer\"
+    -DMACHINE_ID=\"tuer-01\"
+    -DOTA_HOSTNAME=\"tuer-01\"
 ```
+
+`auth_permanent` hält die Maschine nur frei solange die Karte anliegt und prüft den Server kontinuierlich. `auth_onetime` schaltet nach einmaligem Einlesen frei. Secrets (WLAN, Server-Hostname, Auth-Token) kommen aus `platformio.secrets.ini` (nicht in Git) und werden als Build-Flags injiziert.
 
 ---
 
