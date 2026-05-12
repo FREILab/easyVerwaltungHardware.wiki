@@ -15,7 +15,7 @@
 
 ---
 
-## Machine Node
+## Machine Node (RFID-Box ESP32)
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
@@ -26,6 +26,17 @@
 | Neue API — erste Box | 🎯 Nächster Schritt | `tryLoginID()` durch `POST /api/service/machine/login` ersetzen |
 | MachineNodes — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
+
+## RFID Door PoC
+
+| Meilenstein | Status | Details |
+|-------------|--------|---------|
+| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Mega + Ethernet, proprietäre API, `Programm.ino` archiviert |
+| PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFID_Door_Poc/`, ESP32 + WiFi, OTA |
+| easyVerwaltung-API | ✅ Abgeschlossen | `machine_try_login` statt hardcoded URL/Token |
+| Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
+| Neue API | 📋 Geplant | `POST /api/service/machine/login` einbauen |
+| Heartbeat-Modus | 📋 Geplant | Regelmäßiger Statusbericht der Tür ans Backend |
 
 ## Smart Terminal
 
@@ -62,6 +73,15 @@ flowchart LR
         ota --> api1 --> heart --> fleet --> manifest --> pullota
     end
 
+    subgraph door["🚪 RFID Door · Arduino Uno"]
+        direction LR
+        dpio["✅ PlatformIO\nMigration"]
+        dapi["🟡 Neue API\nlogin endpoint"]
+        desp["ESP32-Upgrade\nWiFi + OTA"]
+        dpcb["Custom PCB\nDesign + Fertigung"]
+        dpio --> dapi --> desp --> dpcb
+    end
+
     subgraph picow["🆕 Machine Node · Pico W"]
         direction LR
         devkit["🟡 Dev-Kit aufbauen\nPico W + PN532"]
@@ -80,9 +100,12 @@ flowchart LR
     end
 
     api1 -. "API-Erfahrung" .-> apiclient
+    api1 -. "API-Erfahrung" .-> dapi
 
     style ota       fill:#22c55e,color:#fff,stroke:#16a34a
+    style dpio      fill:#22c55e,color:#fff,stroke:#16a34a
     style api1      fill:#f59e0b,color:#fff,stroke:#d97706
+    style dapi      fill:#f59e0b,color:#fff,stroke:#d97706
     style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
     style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
 ```
