@@ -24,7 +24,8 @@ Die Dokumentation ist in thematische Bereiche gegliedert, um einen schnellen Zug
 ### Projekt-Module
 
 *   **[Machine Node: Doku & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)**: Das dezentrale Steuerungsmodul für Maschinen.
-*   **[RFID Door: Doku & Entwicklung](RFID-Door-PoC-‐-Dokumentation-und-Entwicklung)**: Motorisierter Türriegel mit RFID-Auth; Arduino Uno R4 + Ethernet-Shield, PlatformIO-Migration geplant.
+*   **[RFID Door: Doku & Entwicklung](RFID-Door-PoC-‐-Dokumentation-und-Entwicklung)**: Motorisierter Türriegel mit RFID-Auth; Arduino Uno R4 WiFi, PlatformIO-Migration geplant.
+*   **[Lasersaur HMI: Doku & Entwicklung](Lasersaur HMI-‐-Dokumentation-und-Entwicklung)**: Sensorik-Board für den Lasersaur (Temperaturen, Druck, Wasserdurchfluss); Arduino Mega, PlatformIO-Migration geplant.
 *   **[Smart Terminal: Doku & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)**: Das interaktive Hub für Werkstattbereiche.
 *   **[Smart Terminal - 3D-Print-Server](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)**: Spezialisierte Variante für die 3D-Drucker-Flotte.
 

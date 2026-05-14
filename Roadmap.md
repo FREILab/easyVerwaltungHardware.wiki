@@ -36,6 +36,14 @@
 | easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
+## Lasersaur HMI (Arduino Mega)
+
+| Meilenstein | Status | Details |
+|-------------|--------|---------|
+| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Mega + Ethernet2, proprietäre HTTP-POST API, `Lasersaur HMI_Software.ino` archiviert |
+| PlatformIO-Migration (`LASERSAUR_HMI_legacy`) | 🟡 Nächster Schritt | Arduino Mega, Ethernet2-Shield bleibt, Legacy-API, `SERVER_HOST` statt IP |
+| easyVerwaltung-API (`LASERSAUR_HMI_easyVerwaltung`) | 📋 Geplant | Giga R1 WiFi, OTA via ArduinoOTA, AVR-Timer neu implementieren |
+
 ## Smart Terminal
 
 | Meilenstein | Status | Details |
@@ -89,6 +97,14 @@ flowchart LR
         devkit --> fwbase --> apiclient --> pcb
     end
 
+    subgraph sammel["🔬 Lasersaur HMI · Arduino Mega"]
+        direction LR
+        slegacy["✅ Legacy-Sketch\narchiviert"]
+        spio["🟡 PlatformIO-Migration\nLASERSAUR_HMI_legacy"]
+        seasy["easyVerwaltung API\nLASERSAUR_HMI_easyVerwaltung"]
+        slegacy --> spio --> seasy
+    end
+
     subgraph st["🖥️ Smart Terminal · Raspberry Pi"]
         direction LR
         stkit["🟡 Dev-Kit aufbauen\nRaspberry Pi"]
@@ -102,8 +118,10 @@ flowchart LR
 
     style ota       fill:#22c55e,color:#fff,stroke:#16a34a
     style dpio      fill:#22c55e,color:#fff,stroke:#16a34a
+    style slegacy   fill:#22c55e,color:#fff,stroke:#16a34a
     style easy      fill:#f59e0b,color:#fff,stroke:#d97706
     style dr4       fill:#f59e0b,color:#fff,stroke:#d97706
+    style spio      fill:#f59e0b,color:#fff,stroke:#d97706
     style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
     style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
 ```
