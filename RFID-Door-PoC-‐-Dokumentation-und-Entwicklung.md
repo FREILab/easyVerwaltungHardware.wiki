@@ -1,6 +1,6 @@
-# RFID Door PoC – Dokumentation und Entwicklung
+# RFID Door – Dokumentation und Entwicklung
 
-Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch als Arduino-Sketch (`Programm.ino`); jetzt auf PlatformIO migriert mit sauberem Build-System und Secrets außerhalb des Repositorys.
+Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch als Arduino-Sketch (`Programm.ino`); schrittweise Migration zu PlatformIO auf Arduino Uno R4 mit anschließender API-Modernisierung.
 
 ---
 
@@ -8,13 +8,13 @@ Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch
 
 | Eigenschaft | Wert |
 |-------------|------|
-| **Plattform** | Arduino Uno + Ethernet-Shield (W5100) |
-| **Firmware-Pfad** | `firmware/projects/RFID_Door_Poc/` |
-| **Konnektivität** | Ethernet (DHCP) |
+| **Plattform** | Arduino Uno R4 WiFi |
+| **Firmware-Pfad** | `firmware/projects/DOOR_legacy/` |
+| **Konnektivität** | WiFi (ESP32-S3 Koprozessor) |
 | **Auth-API** | easyVerwaltung `check_key` (Legacy) |
-| **OTA** | ❌ – nicht verfügbar auf Arduino Uno |
+| **OTA** | ✅ ArduinoOTA über WiFi |
 
-> **Phase 2 – Hardware-Upgrade:** OTA und WiFi erfordern einen Wechsel auf ESP32. Bis dahin: Erstflash per USB.
+> **Board-Upgrade:** Der Arduino Uno wird durch einen Uno R4 WiFi ersetzt; das Ethernet-Shield entfällt. Netzwerkverbindung läuft über das eingebaute WiFi-Modul. Erstflash per USB, danach OTA-fähig.
 
 ---
 
@@ -22,8 +22,7 @@ Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch
 
 | Bauteil | Funktion |
 |---------|----------|
-| **Arduino Uno** | Haupt-Mikrocontroller |
-| **Ethernet-Shield (W5100)** | Netzwerkverbindung |
+| **Arduino Uno R4 WiFi** | Haupt-Mikrocontroller + WiFi (ESP32-S3) |
 | **MFRC522** | RFID-Leser (SPI) |
 | **A4988 / DRV8825** | Schrittmotor-Treiber |
 | **Schrittmotor** | Betätigt den Türriegel |
@@ -35,7 +34,7 @@ Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch
 
 ---
 
-## Pin-Belegung (Arduino Uno)
+## Pin-Belegung (Arduino Uno R4)
 
 | Signal | Pin | Hinweis |
 |--------|-----|---------|
@@ -50,7 +49,6 @@ Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch
 | Reed | A1 | INPUT_PULLUP, aktiv LOW |
 | Abschließen | A2 | INPUT_PULLUP, aktiv LOW |
 | Terrasse | A3 | INPUT_PULLUP, aktiv LOW |
-| Ethernet SS | 10 | Fest durch Ethernet-Shield |
 
 ### Schieberegister-Ausgänge (74HC595, aktiv LOW)
 
@@ -97,7 +95,7 @@ cp platformio.secrets.ini.example platformio.secrets.ini
 
 ### 2. MAC-Adresse prüfen
 
-Die MAC-Adresse steht auf dem Aufkleber des Ethernet-Shields. Im Quellcode in [src/main.cpp](../firmware/projects/RFID_Door_Poc/src/main.cpp) anpassen:
+Die MAC-Adresse steht auf dem Aufkleber des Ethernet-Shields. Im Quellcode in [src/main.cpp](../firmware/projects/DOOR_legacy/src/main.cpp) anpassen:
 
 ```cpp
 byte mac[] = { 0x74, 0xD0, 0x2B, 0x19, 0x0E, 0x48 };
@@ -128,13 +126,12 @@ pio device monitor   # 9600 Baud
 
 ## Migrationspfad
 
-| Schritt | Status | Details |
-|---------|--------|---------|
-| Legacy Arduino-Sketch | ✅ Archiviert | `RFID_Door_Poc/Programm.ino` |
-| PlatformIO-Migration | ✅ Abgeschlossen | Uno + Ethernet, `src/main.cpp`, Secrets via Build-Flags |
-| easyVerwaltung-API | 📋 Geplant | neuen `machine_try_login`-Endpoint einbinden |
-| Hardware-Upgrade ESP32 | 📋 Geplant | WiFi + OTA erfordern neues Board |
-| Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau |
+| Schritt | Projekt | Status | Details |
+|---------|---------|--------|---------|
+| Legacy Arduino-Sketch | — | ✅ Archiviert | `DOOR_legacy/Programm.ino`, Arduino Uno + Ethernet |
+| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | 🟡 Nächster Schritt | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi + ArduinoOTA, `SERVER_HOST` statt IP, Legacy-API |
+| easyVerwaltung-API | `DOOR_easyVerwaltung` | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
+| Custom PCB | — | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
 ---
 
@@ -143,7 +140,9 @@ pio device monitor   # 9600 Baud
 - [ ] MAC-Adresse aus Ethernet-Shield-Aufkleber ins Repo dokumentieren
 - [ ] Reed-Kontakt-Logik verifizieren (HIGH = offen / LOW = offen?)
 - [ ] Terrassen-Taster in State Machine einbinden
-- [ ] ESP32-Migration planen (WiFi, OTA, neues API)
+- [ ] `DOOR_legacy`: platformio.ini auf `uno_r4_wifi` einstellen, WiFiS3-Bibliothek einbinden
+- [ ] `SERVER_HOST` (Netname) statt hardcoded IP in `secret.h` — analog zu `RFID_BOX_legacy`
+- [ ] MAC-Adresse aus Ethernet-Shield-Aufkleber sichern (für Dokumentation), Shield danach entfernen
 
 ---
 

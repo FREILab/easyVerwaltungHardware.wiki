@@ -10,33 +10,31 @@
 |-------|--------|-------------|
 | **Phase 0: Legacy** | ✅ Abgeschlossen | Alte RFID-Box (ESP32, Arduino IDE, MFRC522, proprietäre API) |
 | **Phase 1: Foundation** | 🔄 Aktiv | PlatformIO-Migration, OTA, Hostname-Migration, neue API |
-| **Phase 2: Modularisierung** | 📋 Geplant | MachineNodes mit RP2040, lib/ProjectAPI, OTA-Fleet-Management |
+| **Phase 2: Modularisierung** | 📋 Geplant | MachineNode mit RP2040, lib/ProjectAPI, OTA-Fleet-Management |
 | **Phase 3: Skalierung** | 📋 Geplant | Multi-Node-Flotte, Smart-Terminal-Integration, CI/CD |
 
 ---
 
-## Machine Node (RFID-Box ESP32)
+## RFID Box (ESP32)
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
 | Legacy RFID-Box (ESP32) | ✅ Abgeschlossen | ESP32 + MFRC522, Arduino IDE, HTTP-GET-Auth |
-| PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFIDBOX_PoC/`, Secrets getrennt, CI/CD-fähig |
+| PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFID_BOX_legacy/`, Secrets getrennt, CI/CD-fähig |
 | OTA-Integration | ✅ Abgeschlossen | `ArduinoOTA` aktiv, jeder Node hat eigenen OTA-Hostname |
 | IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
-| Neue API — erste Box | 🎯 Nächster Schritt | `tryLoginID()` durch `POST /api/service/machine/login` ersetzen |
-| MachineNodes — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
+| easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 🟡 Nächster Schritt | Implementiert, ungetestet — auf Hardware validieren |
+| MachineNode — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
-## RFID Door PoC
+## RFID Door (Arduino Uno R4)
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
-| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Mega + Ethernet, proprietäre API, `Programm.ino` archiviert |
-| PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFID_Door_Poc/`, ESP32 + WiFi, OTA |
-| easyVerwaltung-API | ✅ Abgeschlossen | `machine_try_login` statt hardcoded URL/Token |
+| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Uno + Ethernet, proprietäre API, `Programm.ino` archiviert |
+| PlatformIO + Uno R4 WiFi (`DOOR_legacy`) | 🟡 Nächster Schritt | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi + OTA, `SERVER_HOST` statt IP, Legacy-API |
+| easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
-| Neue API | 📋 Geplant | `POST /api/service/machine/login` einbauen |
-| Heartbeat-Modus | 📋 Geplant | Regelmäßiger Statusbericht der Tür ans Backend |
 
 ## Smart Terminal
 
@@ -62,24 +60,24 @@
 ```mermaid
 flowchart LR
 
-    subgraph esp32["⚙️ Alte Box · ESP32"]
+    subgraph esp32["⚙️ RFID Box · ESP32"]
         direction LR
-        ota["✅ OTA + Hostname"]
-        api1["🟡 API-Migration\neine Box"]
+        ota["✅ OTA + Hostname\nRFID_BOX_legacy"]
+        easy["🟡 easyVerwaltung API\nRFID_BOX_easyVerwaltung"]
         heart["Heartbeat-Modus"]
         fleet["Alle Boxen\nmigrieren"]
         manifest["Manifest-Server\naufsetzen"]
         pullota["Pull-OTA\nRollout"]
-        ota --> api1 --> heart --> fleet --> manifest --> pullota
+        ota --> easy --> heart --> fleet --> manifest --> pullota
     end
 
-    subgraph door["🚪 RFID Door · Arduino Uno"]
+    subgraph door["🚪 RFID Door · Arduino Uno R4"]
         direction LR
-        dpio["✅ PlatformIO\nMigration"]
-        dapi["🟡 Neue API\nlogin endpoint"]
-        desp["ESP32-Upgrade\nWiFi + OTA"]
+        dpio["✅ Legacy-Sketch\narchiviert"]
+        dr4["🟡 Uno R4 WiFi\nDOOR_legacy"]
+        deasy["easyVerwaltung API\nDOOR_easyVerwaltung"]
         dpcb["Custom PCB\nDesign + Fertigung"]
-        dpio --> dapi --> desp --> dpcb
+        dpio --> dr4 --> deasy --> dpcb
     end
 
     subgraph picow["🆕 Machine Node · Pico W"]
@@ -99,13 +97,13 @@ flowchart LR
         stkit --> docker --> image
     end
 
-    api1 -. "API-Erfahrung" .-> apiclient
-    api1 -. "API-Erfahrung" .-> dapi
+    easy -. "API-Erfahrung" .-> apiclient
+    easy -. "API-Erfahrung" .-> dr4
 
     style ota       fill:#22c55e,color:#fff,stroke:#16a34a
     style dpio      fill:#22c55e,color:#fff,stroke:#16a34a
-    style api1      fill:#f59e0b,color:#fff,stroke:#d97706
-    style dapi      fill:#f59e0b,color:#fff,stroke:#d97706
+    style easy      fill:#f59e0b,color:#fff,stroke:#d97706
+    style dr4       fill:#f59e0b,color:#fff,stroke:#d97706
     style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
     style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
 ```

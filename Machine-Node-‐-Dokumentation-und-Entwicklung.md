@@ -46,28 +46,40 @@ Die Firmware befindet sich im Haupt-Repository unter `firmware/projects/`:
 ```
 firmware/
 ├── lib/
-│   └── ProjectAPI/              # Gemeinsame API-Bibliothek (in Arbeit)
+│   └── ProjectAPI/                    # Gemeinsame API-Bibliothek (in Arbeit)
 ├── projects/
-│   ├── RFIDBOX_PoC/             # ✅ PlatformIO-Migration (ESP32, MFRC522)
-│   │   ├── src/main.cpp         #   Läuft auf alter Hardware
-│   │   ├── include/settings.h   #   Maschinen-Konfiguration
-│   │   ├── include/secret.h     #   Credentials (gitignoriert)
-│   │   └── platformio.ini       #   ESP32 + MFRC522 + ArduinoLog
+│   ├── RFID_BOX_legacy/               # ✅ Läuft produktiv (ESP32, MFRC522, Legacy-API)
+│   │   ├── src/main.cpp
+│   │   ├── include/settings.h         #   Maschinen-Konfiguration
+│   │   ├── include/secret.h           #   Credentials (gitignoriert)
+│   │   └── platformio.ini
 │   │
-│   └── MachineNodes/            # 🔄 Neue Architektur (RP2040/Pico W)
-│       ├── src/                 #   Modularer C++-Code
-│       │   ├── main/main.cpp    #   Einstiegspunkt
-│       │   ├── core/            #   RFIDNode, StateMachine
-│       │   ├── rfid/            #   Pn532Reader (PN532 via I2C)
-│       │   └── services/        #   API-Client, OTA-Manager
-│       ├── include/             #   Konfiguration
-│       └── platformio.ini       #   Multi-Env (1P, 3P)
-│
+│   ├── RFID_BOX_easyVerwaltung/       # ⚠️ Implementiert, ungetestet (ESP32, neue API)
+│   │   ├── src/main.cpp
+│   │   ├── include/settings.h
+│   │   └── platformio.ini
+│   │
+│   ├── DOOR_legacy/                   # 🟡 Nächster Schritt (Arduino Uno R4 WiFi, OTA, Legacy-API)
+│   │   ├── src/main.cpp
+│   │   ├── include/settings.h
+│   │   └── platformio.ini
+│   │
+│   ├── DOOR_easyVerwaltung/           # 📋 Geplant (Arduino Uno R4, neue API)
+│   │
+│   └── MachineNode/                   # 🔄 In Entwicklung (RP2040/Pico W, C++)
+│       ├── src/                       #   Modularer C++-Code
+│       │   ├── main/main.cpp          #   Einstiegspunkt
+│       │   ├── core/                  #   RFIDNode, StateMachine
+│       │   ├── rfid/                  #   Pn532Reader (PN532 via I2C)
+│       │   └── services/              #   API-Client, OTA-Manager
+│       ├── include/                   #   Konfiguration
+│       └── platformio.ini
+
 hardware/
-└── RFIDBOX_Poc/                 # KiCad, CAD, BOM für die RFID-Box
-    ├── pcb/                     #   Schaltplan + Board-Layout
-    ├── cad/                     #   3D-Druck-Gehäuse
-    └── bom/                     #   Stückliste
+└── RFIDBOX_Poc/                       # KiCad, CAD, BOM für die RFID-Box
+    ├── pcb/                           #   Schaltplan + Board-Layout
+    ├── cad/                           #   3D-Druck-Gehäuse
+    └── bom/                           #   Stückliste
 ```
 
 ---
@@ -81,7 +93,7 @@ Die ursprüngliche RFID-Box für die 3D-Drucker:
 - Alte API: `GET /machine_try_login/{token}/{name}/{id}/{uid}`
 - Token in der URL, kein JSON, kein Session-Management
 
-### Phase 1: PlatformIO-PoC + OTA + Hostname (`RFIDBOX_PoC` — abgeschlossen)
+### Phase 1: PlatformIO-PoC + OTA + Hostname (`RFID_BOX_legacy` — abgeschlossen)
 Migration zu PlatformIO und Infrastruktur-Grundlagen für die API-Migration:
 - `platformio.ini` mit automatischen Dependencies
 - Trennung von Secrets und Konfiguration
@@ -90,15 +102,15 @@ Migration zu PlatformIO und Infrastruktur-Grundlagen für die API-Migration:
 - **`SERVER_IP` → `SERVER_HOST`** — DNS-Auflösung statt hardcoded IP; kein Reflash bei Server-Wechsel
 - Hardware unverändert: ESP32 + MFRC522
 
-### Phase 2: Neue API — erste Box migrieren (nächster Schritt 🎯)
-Eine alte RFID-Box (ESP32 + RFIDBOX_PoC) wird auf die easyVerwaltung-API umgestellt. Konkrete Schritte:
-- **`tryLoginID()` ersetzen** durch `POST /api/service/machine/login` (JSON, Service-Token im Header)
-- **Heartbeat-Modus** implementieren — kontinuierlicher Server-Check über die neue API statt eigenem Polling
+### Phase 2: Neue API (`RFID_BOX_easyVerwaltung` — implementiert, ungetestet ⚠️)
+Eine RFID-Box (ESP32) mit der easyVerwaltung-API. Implementierung vorhanden, muss auf Hardware validiert werden:
+- **`tryLoginID()` ersetzt** durch `POST /api/service/machine/login` (JSON, Service-Token im Header)
+- **Heartbeat-Modus** — kontinuierlicher Server-Check über die neue API
 - **Single-Modus** für Boxen mit `auth_onetime`
 
 Die neue API ist spezifiziert in `docs/reference/embedded-machine-client-requirements.md`.
 
-### Phase 3: MachineNodes (in Entwicklung)
+### Phase 3: MachineNode (in Entwicklung)
 Neue Architektur für RP2040 (Pico W / Pico 2 WH):
 - **Dev-Kit aufbauen** — Pico W mit PN532 verdrahten und Firmware-Grundgerüst zum Laufen bringen
 - **Modularer Aufbau**: RFIDNode-Klasse, Pn532Reader, ApiClient
@@ -130,7 +142,7 @@ Statt einer IP-Adresse wird jetzt ein **auflösbarer Hostname** verwendet:
 - Server-Upgrade ohne Firmware-Update aller Nodes
 - DNS/mDNS-Auflösung ermöglicht flexible Netzwerkkonfiguration
 - Fallback auf IP möglich falls DNS nicht verfügbar
-- Einheitlich in RFIDBOX_PoC und MachineNodes
+- Einheitlich in RFID_BOX_legacy und MachineNode
 
 ### Umsetzung (✅ abgeschlossen)
 - **`SERVER_IP` → `SERVER_HOST`** in `secret.h` umgestellt
