@@ -23,7 +23,8 @@
 | PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFID_BOX_legacy/`, Secrets getrennt, CI/CD-fähig |
 | OTA-Integration | ✅ Abgeschlossen | `ArduinoOTA` aktiv, jeder Node hat eigenen OTA-Hostname |
 | IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
-| easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 🟡 Nächster Schritt | Implementiert, ungetestet — auf Hardware validieren |
+| Alle RFID-Box-Nodes auf OTA-Firmware flashen | 🟡 Nächster Schritt | Alle physischen Geräte mit `RFID_BOX_legacy`-Firmware bespielen |
+| easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 📋 Geplant | Implementiert, ungetestet — auf Hardware validieren |
 | MachineNode — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
@@ -32,7 +33,9 @@
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
 | Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Uno + Ethernet, proprietäre API, `Programm.ino` archiviert |
-| PlatformIO + Uno R4 WiFi (`DOOR_legacy`) | 🟡 Nächster Schritt | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi + OTA, `SERVER_HOST` statt IP, Legacy-API |
+| PlatformIO-Migration (`DOOR_legacy`) | ✅ Abgeschlossen | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi, Legacy-API |
+| OTA-Integration | ✅ Abgeschlossen | ArduinoOTA aktiv, WDT, WiFi-Reconnect, Blocking-Timeouts — 24/7-stabil |
+| Door-Node auf OTA-Firmware flashen | 🟡 Nächster Schritt | Physisches Gerät dauerhaft mit `DOOR_legacy`-Firmware bespielen |
 | easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
@@ -71,30 +74,36 @@ flowchart LR
     subgraph esp32["⚙️ RFID Box · ESP32"]
         direction LR
         ota["✅ OTA + Hostname\nRFID_BOX_legacy"]
-        easy["🟡 easyVerwaltung API\nRFID_BOX_easyVerwaltung"]
+        eflash["🟡 Alle Nodes flashen\nDeployment"]
+        easy["easyVerwaltung API\nRFID_BOX_easyVerwaltung"]
         heart["Heartbeat-Modus"]
         fleet["Alle Boxen\nmigrieren"]
         manifest["Manifest-Server\naufsetzen"]
         pullota["Pull-OTA\nRollout"]
-        ota --> easy --> heart --> fleet --> manifest --> pullota
+        ota --> eflash
+        easy --> heart --> fleet --> manifest --> pullota
     end
 
     subgraph door["🚪 RFID Door · Arduino Uno R4"]
         direction LR
         dpio["✅ Legacy-Sketch\narchiviert"]
-        dr4["🟡 Uno R4 WiFi\nDOOR_legacy"]
+        dr4["✅ PlatformIO + OTA\nDOOR_legacy"]
+        dflash["🟡 Node flashen\nDeployment"]
         deasy["easyVerwaltung API\nDOOR_easyVerwaltung"]
         dpcb["Custom PCB\nDesign + Fertigung"]
-        dpio --> dr4 --> deasy --> dpcb
+        dpio --> dr4 --> dflash
+        deasy --> dpcb
     end
 
     subgraph picow["🆕 Machine Node · Pico W"]
         direction LR
         devkit["🟡 Dev-Kit aufbauen\nPico W + PN532"]
         fwbase["Firmware-Grundgerüst\nWiFi · RFID · States"]
+        fwota["OTA-Firmware\nWDT · Reconnect · Stabilität"]
         apiclient["API-Client\neasyVerwaltung"]
         pcb["Custom PCB\nDesign + Fertigung"]
-        devkit --> fwbase --> apiclient --> pcb
+        devkit --> fwbase --> fwota
+        apiclient --> pcb
     end
 
     subgraph sammel["🔬 Lasersaur HMI · Arduino Mega"]
@@ -102,7 +111,7 @@ flowchart LR
         slegacy["✅ Legacy-Sketch\narchiviert"]
         spio["🟡 PlatformIO-Migration\nLASERSAUR_HMI_legacy"]
         seasy["easyVerwaltung API\nLASERSAUR_HMI_easyVerwaltung"]
-        slegacy --> spio --> seasy
+        slegacy --> spio
     end
 
     subgraph st["🖥️ Smart Terminal · Raspberry Pi"]
@@ -113,17 +122,30 @@ flowchart LR
         stkit --> docker --> image
     end
 
+    milestone(["🎯 easyVerwaltung\nAPI-Migration"])
+
+    eflash  --> milestone
+    dflash  --> milestone
+    fwota   --> milestone
+    spio    --> milestone
+
+    milestone --> easy
+    milestone --> deasy
+    milestone --> apiclient
+    milestone --> seasy
+
     easy -. "API-Erfahrung" .-> apiclient
-    easy -. "API-Erfahrung" .-> dr4
+    easy -. "API-Erfahrung" .-> deasy
 
     style ota       fill:#22c55e,color:#fff,stroke:#16a34a
     style dpio      fill:#22c55e,color:#fff,stroke:#16a34a
+    style dr4       fill:#22c55e,color:#fff,stroke:#16a34a
     style slegacy   fill:#22c55e,color:#fff,stroke:#16a34a
-    style easy      fill:#f59e0b,color:#fff,stroke:#d97706
-    style dr4       fill:#f59e0b,color:#fff,stroke:#d97706
-    style spio      fill:#f59e0b,color:#fff,stroke:#d97706
+    style eflash    fill:#f59e0b,color:#fff,stroke:#d97706
+    style dflash    fill:#f59e0b,color:#fff,stroke:#d97706
     style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
     style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
+    style milestone fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
 ---
