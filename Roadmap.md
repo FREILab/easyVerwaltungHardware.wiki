@@ -81,7 +81,7 @@
 
 **⚙️ RFID Box · ESP32**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
 flowchart LR
     ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["easyVerwaltung API"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
     style ota     fill:#22c55e,color:#fff,stroke:#16a34a
@@ -91,7 +91,7 @@ flowchart LR
 
 **🚪 RFID Door · Arduino Uno R4**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
 flowchart LR
     dpio["✅ Legacy archiviert"] --> dr4["✅ PlatformIO + OTA"] --> dflash1["✅ Tür 1\ngeflasht"] --> dflash2["🟡 Tür 2\nflashen"] --> ms(["🎯 easyVerwaltung"]) --> deasy["easyVerwaltung API"] --> dpcb["Custom PCB"]
     style dpio    fill:#22c55e,color:#fff,stroke:#16a34a
@@ -103,7 +103,7 @@ flowchart LR
 
 **🆕 Machine Node · Pico W**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
 flowchart LR
     ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
     style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
@@ -112,7 +112,7 @@ flowchart LR
 
 **🔬 Lasersaur HMI · Arduino Mega**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
 flowchart LR
     slegacy["✅ Legacy archiviert"] --> spio["🟡 PlatformIO Migration"] --> ms(["🎯 easyVerwaltung"]) --> seasy["easyVerwaltung API"]
     style slegacy fill:#22c55e,color:#fff,stroke:#16a34a
@@ -122,7 +122,7 @@ flowchart LR
 
 **🖥️ Smart Terminal · Raspberry Pi**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
 flowchart LR
     stkit["🟡 Dev-Kit aufbauen"] --> docker["Docker Stack"] --> image["SD-Image Build"] --> gcode["G-Code Handling"] --> ms(["🎯 easyVerwaltung"]) --> accounting["Abrechnungssystem"]
     style stkit fill:#f59e0b,color:#fff,stroke:#d97706
