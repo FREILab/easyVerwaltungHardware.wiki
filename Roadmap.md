@@ -79,20 +79,28 @@
 
 🟡 = sofort anpackbar &nbsp;·&nbsp; ✅ = abgeschlossen &nbsp;·&nbsp; 🎯 = gemeinsamer Meilenstein
 
+<div style="display: flex; flex-wrap: wrap; gap: 20px;">
+
+<div style="flex: 1; min-width: 300px; max-width: 400px;">
+
 **⚙️ RFID Box · ESP32**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
-flowchart LR
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '400px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
     ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["easyVerwaltung API"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
     style ota     fill:#22c55e,color:#fff,stroke:#16a34a
     style eflash  fill:#f59e0b,color:#fff,stroke:#d97706
     style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
+</div>
+
+<div style="flex: 1; min-width: 300px; max-width: 400px;">
+
 **🚪 RFID Door · Arduino Uno R4**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
-flowchart LR
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '400px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
     dpio["✅ Legacy archiviert"] --> dr4["✅ PlatformIO + OTA"] --> dflash1["✅ Tür 1\ngeflasht"] --> dflash2["🟡 Tür 2\nflashen"] --> ms(["🎯 easyVerwaltung"]) --> deasy["easyVerwaltung API"] --> dpcb["Custom PCB"]
     style dpio    fill:#22c55e,color:#fff,stroke:#16a34a
     style dr4     fill:#22c55e,color:#fff,stroke:#16a34a
@@ -101,40 +109,46 @@ flowchart LR
     style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
+</div>
+
+<div style="flex: 1; min-width: 300px; max-width: 400px;">
+
 **🆕 Machine Node · Pico W**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
-flowchart LR
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '400px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
     ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
     style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
     style devkit fill:#f59e0b,color:#fff,stroke:#d97706
 ```
 
+</div>
+
+<div style="flex: 1; min-width: 300px; max-width: 400px;">
+
 **🔬 Lasersaur HMI · Arduino Mega**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
-flowchart LR
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '400px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
     slegacy["✅ Legacy archiviert"] --> spio["🟡 PlatformIO Migration"] --> ms(["🎯 easyVerwaltung"]) --> seasy["easyVerwaltung API"]
     style slegacy fill:#22c55e,color:#fff,stroke:#16a34a
     style spio    fill:#f59e0b,color:#fff,stroke:#d97706
     style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
+</div>
+
+<div style="flex: 1; min-width: 300px; max-width: 400px;">
+
 **🖥️ Smart Terminal · Raspberry Pi**
 ```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}}}%%
-flowchart LR
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '400px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
     stkit["🟡 Dev-Kit aufbauen"] --> docker["Docker Stack"] --> image["SD-Image Build"] --> gcode["G-Code Handling"] --> ms(["🎯 easyVerwaltung"]) --> accounting["Abrechnungssystem"]
     style stkit fill:#f59e0b,color:#fff,stroke:#d97706
     style ms    fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
----
+</div>
 
-## Geplante Hardware-Module
-
-* **RFID-Schrank-/Schublade-Steuerungsmodul** — Kompaktes RFID-Modul zur Authentifizierung und automatisierten Öffnung von Schränken und Schubladen. Ähnlich wie der Machine Node, aber spezialisiert auf Elektroschlösser.
-
----
-
-Schneller Einstieg für neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
+</div>
