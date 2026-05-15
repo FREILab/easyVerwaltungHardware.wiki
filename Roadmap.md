@@ -25,7 +25,6 @@
 | IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
 | Alle RFID-Box-Nodes auf OTA-Firmware flashen | 🟡 Nächster Schritt | Alle physischen Geräte mit `RFID_BOX_legacy`-Firmware bespielen |
 | easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 📋 Geplant | Implementiert, ungetestet — auf Hardware validieren |
-| MachineNode — Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
 ## RFID Door (Arduino Uno R4)
@@ -38,6 +37,15 @@
 | Door-Node auf OTA-Firmware flashen | 🟡 Nächster Schritt | Physisches Gerät dauerhaft mit `DOOR_legacy`-Firmware bespielen |
 | easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
+
+## Machine Node (Pico W)
+
+| Meilenstein | Status | Details |
+|-------------|--------|---------|
+| Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
+| OTA-Firmware | 📋 Geplant | WDT, WiFi-Reconnect, Stabilität — direkt easyVerwaltung-ready |
+| easyVerwaltung-API | 📋 Geplant | `POST /api/service/machine/login`, API-Client |
+| Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau |
 
 ## Lasersaur HMI (Arduino Mega)
 
@@ -55,6 +63,8 @@
 | Dev-Kit aufbauen | 🔄 In Entwicklung | Raspberry Pi aufsetzen, Docker-Stack zum Laufen bringen |
 | Docker-Stack-Design | 📋 Geplant | Proxy, Accounting, UI, Device-Agent |
 | SD-Image-Build | 📋 Geplant | pi-gen-basiertes Image mit Kiosk-Modus |
+| G-Code Handling | 📋 Geplant | G-Code-Verarbeitung und Weiterleitung an Drucker |
+| Abrechnungssystem (easyVerwaltung) | 📋 Geplant | Druckjobs erfassen und über easyVerwaltung abrechnen |
 
 ## Main Terminal
 
@@ -102,8 +112,7 @@ flowchart LR
         fwota["OTA-Firmware\nWDT · Reconnect · Stabilität"]
         apiclient["API-Client\neasyVerwaltung"]
         pcb["Custom PCB\nDesign + Fertigung"]
-        devkit --> fwbase --> fwota
-        apiclient --> pcb
+        devkit --> fwbase --> fwota --> apiclient --> pcb
     end
 
     subgraph sammel["🔬 Lasersaur HMI · Arduino Mega"]
@@ -119,19 +128,20 @@ flowchart LR
         stkit["🟡 Dev-Kit aufbauen\nRaspberry Pi"]
         docker["Docker Stack\nimplementieren"]
         image["SD-Image Build\npi-gen"]
-        stkit --> docker --> image
+        gcode["G-Code Handling"]
+        accounting["Abrechnungssystem\neasyVerwaltung"]
+        stkit --> docker --> image --> gcode --> accounting
     end
 
     milestone(["🎯 easyVerwaltung\nAPI-Migration"])
 
     eflash  --> milestone
     dflash  --> milestone
-    fwota   --> milestone
     spio    --> milestone
 
     milestone --> easy
     milestone --> deasy
-    milestone --> apiclient
+    milestone --> devkit
     milestone --> seasy
 
     easy -. "API-Erfahrung" .-> apiclient
@@ -143,7 +153,6 @@ flowchart LR
     style slegacy   fill:#22c55e,color:#fff,stroke:#16a34a
     style eflash    fill:#f59e0b,color:#fff,stroke:#d97706
     style dflash    fill:#f59e0b,color:#fff,stroke:#d97706
-    style devkit    fill:#f59e0b,color:#fff,stroke:#d97706
     style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
     style milestone fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
