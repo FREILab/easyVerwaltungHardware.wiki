@@ -160,7 +160,9 @@ Der ESP32-S3 WiFi-Koprozessor exponiert kein natives mDNS nach außen. Die Softw
 | Schritt | Projekt | Status | Details |
 |---------|---------|--------|---------|
 | Legacy Arduino-Sketch | — | ✅ Archiviert | `DOOR_legacy/Programm.ino`, Arduino Uno + Ethernet |
-| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | ✅ In Betrieb | WiFi statt Ethernet, ArduinoOTA, Legacy-API |
+| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | ✅ In Betrieb | WiFi statt Ethernet, ArduinoOTA, WDT, 24/7-stabil |
+| Tür 1 auf OTA-Firmware flashen | — | ✅ Abgeschlossen | In Beobachtungsphase — 24/7-Betrieb validieren |
+| Tür 2 auf OTA-Firmware flashen | — | 🟡 Nächster Schritt | Nach erfolgreicher Beobachtungsphase Tür 1 |
 | easyVerwaltung-API | `DOOR_easyVerwaltung` | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | — | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 

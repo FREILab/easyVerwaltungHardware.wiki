@@ -34,7 +34,8 @@
 | Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Uno + Ethernet, proprietäre API, `Programm.ino` archiviert |
 | PlatformIO-Migration (`DOOR_legacy`) | ✅ Abgeschlossen | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi, Legacy-API |
 | OTA-Integration | ✅ Abgeschlossen | ArduinoOTA aktiv, WDT, WiFi-Reconnect, Blocking-Timeouts — 24/7-stabil |
-| Door-Node auf OTA-Firmware flashen | 🟡 Nächster Schritt | Physisches Gerät dauerhaft mit `DOOR_legacy`-Firmware bespielen |
+| Tür 1 auf OTA-Firmware flashen | ✅ Abgeschlossen | `DOOR_legacy`-Firmware, in Beobachtungsphase |
+| Tür 2 auf OTA-Firmware flashen | 🟡 Nächster Schritt | Nach erfolgreicher Beobachtungsphase Tür 1 |
 | easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
@@ -76,85 +77,56 @@
 
 ## Arbeitspakete & Abhängigkeiten
 
-🟡 = sofort anpackbar &nbsp;·&nbsp; ✅ = abgeschlossen &nbsp;·&nbsp; gestrichelt = Erfahrung/Wissen fließt rüber
+🟡 = sofort anpackbar &nbsp;·&nbsp; ✅ = abgeschlossen &nbsp;·&nbsp; 🎯 = gemeinsamer Meilenstein
 
+**⚙️ RFID Box · ESP32**
 ```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
 flowchart LR
+    ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["easyVerwaltung API"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
+    style ota     fill:#22c55e,color:#fff,stroke:#16a34a
+    style eflash  fill:#f59e0b,color:#fff,stroke:#d97706
+    style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
+```
 
-    subgraph esp32["⚙️ RFID Box · ESP32"]
-        direction LR
-        ota["✅ OTA + Hostname\nRFID_BOX_legacy"]
-        eflash["🟡 Alle Nodes flashen\nDeployment"]
-        easy["easyVerwaltung API\nRFID_BOX_easyVerwaltung"]
-        heart["Heartbeat-Modus"]
-        fleet["Alle Boxen\nmigrieren"]
-        manifest["Manifest-Server\naufsetzen"]
-        pullota["Pull-OTA\nRollout"]
-        ota --> eflash
-        easy --> heart --> fleet --> manifest --> pullota
-    end
+**🚪 RFID Door · Arduino Uno R4**
+```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+flowchart LR
+    dpio["✅ Legacy archiviert"] --> dr4["✅ PlatformIO + OTA"] --> dflash1["✅ Tür 1\ngeflasht"] --> dflash2["🟡 Tür 2\nflashen"] --> ms(["🎯 easyVerwaltung"]) --> deasy["easyVerwaltung API"] --> dpcb["Custom PCB"]
+    style dpio    fill:#22c55e,color:#fff,stroke:#16a34a
+    style dr4     fill:#22c55e,color:#fff,stroke:#16a34a
+    style dflash1 fill:#22c55e,color:#fff,stroke:#16a34a
+    style dflash2 fill:#f59e0b,color:#fff,stroke:#d97706
+    style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
+```
 
-    subgraph door["🚪 RFID Door · Arduino Uno R4"]
-        direction LR
-        dpio["✅ Legacy-Sketch\narchiviert"]
-        dr4["✅ PlatformIO + OTA\nDOOR_legacy"]
-        dflash["🟡 Node flashen\nDeployment"]
-        deasy["easyVerwaltung API\nDOOR_easyVerwaltung"]
-        dpcb["Custom PCB\nDesign + Fertigung"]
-        dpio --> dr4 --> dflash
-        deasy --> dpcb
-    end
+**🆕 Machine Node · Pico W**
+```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+flowchart LR
+    ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
+    style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
+    style devkit fill:#f59e0b,color:#fff,stroke:#d97706
+```
 
-    subgraph picow["🆕 Machine Node · Pico W"]
-        direction LR
-        devkit["🟡 Dev-Kit aufbauen\nPico W + PN532"]
-        fwbase["Firmware-Grundgerüst\nWiFi · RFID · States"]
-        fwota["OTA-Firmware\nWDT · Reconnect · Stabilität"]
-        apiclient["API-Client\neasyVerwaltung"]
-        pcb["Custom PCB\nDesign + Fertigung"]
-        devkit --> fwbase --> fwota --> apiclient --> pcb
-    end
+**🔬 Lasersaur HMI · Arduino Mega**
+```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+flowchart LR
+    slegacy["✅ Legacy archiviert"] --> spio["🟡 PlatformIO Migration"] --> ms(["🎯 easyVerwaltung"]) --> seasy["easyVerwaltung API"]
+    style slegacy fill:#22c55e,color:#fff,stroke:#16a34a
+    style spio    fill:#f59e0b,color:#fff,stroke:#d97706
+    style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
+```
 
-    subgraph sammel["🔬 Lasersaur HMI · Arduino Mega"]
-        direction LR
-        slegacy["✅ Legacy-Sketch\narchiviert"]
-        spio["🟡 PlatformIO-Migration\nLASERSAUR_HMI_legacy"]
-        seasy["easyVerwaltung API\nLASERSAUR_HMI_easyVerwaltung"]
-        slegacy --> spio
-    end
-
-    subgraph st["🖥️ Smart Terminal · Raspberry Pi"]
-        direction LR
-        stkit["🟡 Dev-Kit aufbauen\nRaspberry Pi"]
-        docker["Docker Stack\nimplementieren"]
-        image["SD-Image Build\npi-gen"]
-        gcode["G-Code Handling"]
-        accounting["Abrechnungssystem\neasyVerwaltung"]
-        stkit --> docker --> image --> gcode --> accounting
-    end
-
-    milestone(["🎯 easyVerwaltung\nAPI-Migration"])
-
-    eflash  --> milestone
-    dflash  --> milestone
-    spio    --> milestone
-
-    milestone --> easy
-    milestone --> deasy
-    milestone --> devkit
-    milestone --> seasy
-
-    easy -. "API-Erfahrung" .-> apiclient
-    easy -. "API-Erfahrung" .-> deasy
-
-    style ota       fill:#22c55e,color:#fff,stroke:#16a34a
-    style dpio      fill:#22c55e,color:#fff,stroke:#16a34a
-    style dr4       fill:#22c55e,color:#fff,stroke:#16a34a
-    style slegacy   fill:#22c55e,color:#fff,stroke:#16a34a
-    style eflash    fill:#f59e0b,color:#fff,stroke:#d97706
-    style dflash    fill:#f59e0b,color:#fff,stroke:#d97706
-    style stkit     fill:#f59e0b,color:#fff,stroke:#d97706
-    style milestone fill:#6366f1,color:#fff,stroke:#4f46e5
+**🖥️ Smart Terminal · Raspberry Pi**
+```mermaid
+%%{init: {'themeVariables': {'fontSize': '13px'}}}%%
+flowchart LR
+    stkit["🟡 Dev-Kit aufbauen"] --> docker["Docker Stack"] --> image["SD-Image Build"] --> gcode["G-Code Handling"] --> ms(["🎯 easyVerwaltung"]) --> accounting["Abrechnungssystem"]
+    style stkit fill:#f59e0b,color:#fff,stroke:#d97706
+    style ms    fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
 
 ---

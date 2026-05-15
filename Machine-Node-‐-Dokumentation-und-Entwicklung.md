@@ -59,7 +59,7 @@ firmware/
 │   │   ├── include/settings.h
 │   │   └── platformio.ini
 │   │
-│   ├── DOOR_legacy/                   # 🟡 Nächster Schritt (Arduino Uno R4 WiFi, OTA, Legacy-API)
+│   ├── DOOR_legacy/                   # ✅ Läuft produktiv (Arduino Uno R4 WiFi, OTA, WDT, 24/7-stabil)
 │   │   ├── src/main.cpp
 │   │   ├── include/settings.h
 │   │   └── platformio.ini
