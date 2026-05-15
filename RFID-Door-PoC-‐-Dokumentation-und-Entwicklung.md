@@ -1,6 +1,6 @@
 # RFID Door – Dokumentation und Entwicklung
 
-Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch als Arduino-Sketch (`Programm.ino`); schrittweise Migration zu PlatformIO auf Arduino Uno R4 mit anschließender API-Modernisierung.
+Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch als Arduino-Sketch (`Programm.ino`); migriert zu PlatformIO auf Arduino Uno R4 WiFi mit WiFi-Konnektivität und OTA-Update-Fähigkeit.
 
 ---
 
@@ -10,11 +10,11 @@ Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch
 |-------------|------|
 | **Plattform** | Arduino Uno R4 WiFi |
 | **Firmware-Pfad** | `firmware/projects/DOOR_legacy/` |
-| **Konnektivität** | WiFi (ESP32-S3 Koprozessor) |
+| **Konnektivität** | WiFi (ESP32-S3 Koprozessor, `WiFiS3`) |
 | **Auth-API** | easyVerwaltung `check_key` (Legacy) |
-| **OTA** | ✅ ArduinoOTA über WiFi |
+| **OTA** | ✅ ArduinoOTA über WiFi (direkte IP, kein mDNS) |
 
-> **Board-Upgrade:** Der Arduino Uno wird durch einen Uno R4 WiFi ersetzt; das Ethernet-Shield entfällt. Netzwerkverbindung läuft über das eingebaute WiFi-Modul. Erstflash per USB, danach OTA-fähig.
+> **Board-Upgrade abgeschlossen:** Arduino Uno + Ethernet-Shield wurde durch Arduino Uno R4 WiFi ersetzt. Ethernet-Shield entfällt. Erstflash per USB, danach OTA-fähig.
 
 ---
 
@@ -90,37 +90,68 @@ Wird zweimal dieselbe Karte gescannt, öffnet `openDoor(forceOpen=true)` den Rie
 
 ```bash
 cp platformio.secrets.ini.example platformio.secrets.ini
-# server_ip, auth_token und machine_id eintragen
 ```
 
-### 2. MAC-Adresse prüfen
+Folgende Felder ausfüllen:
 
-Die MAC-Adresse steht auf dem Aufkleber des Ethernet-Shields. Im Quellcode in [src/main.cpp](../firmware/projects/DOOR_legacy/src/main.cpp) anpassen:
+| Key | Beschreibung |
+|-----|-------------|
+| `server_ip` | IP oder Hostname des easyVerwaltung-Servers |
+| `auth_token` | API-Token |
+| `machine_id` | z. B. `tuer-01` |
+| `wifi_ssid` | WLAN-Netzwerkname |
+| `wifi_password` | WLAN-Passwort |
+| `ota_ip_door_01` | Aktuelle IP von Tür 1 (für OTA-Upload) |
+| `ota_ip_door_02` | Aktuelle IP von Tür 2 (für OTA-Upload) |
 
-```cpp
-byte mac[] = { 0x74, 0xD0, 0x2B, 0x19, 0x0E, 0x48 };
-```
+### 2. Erstflash per USB
 
-### 3. Bauen und Flashen
+Doppelklick auf Reset-Knopf (orange LED pulsiert) → sofort uploaden:
 
 ```bash
 pio run -e door_01_usb --target upload
 ```
 
-### 4. Seriellen Monitor
+### 3. MAC-Adresse ermitteln
+
+Der Serial Monitor (9600 Baud) gibt beim Start die MAC-Adresse aus:
+
+```
+Verbunden, IP: 10.30.x.x
+MAC: AA:BB:CC:DD:EE:FF
+[OTA] Bereit: tuer-01
+```
+
+Die MAC-Adresse für eine **DHCP-Reservation** im Router eintragen — so bekommt das Board immer dieselbe IP und `ota_ip_door_01` muss nicht geändert werden.
+
+### 4. OTA-Upload
 
 ```bash
-pio device monitor   # 9600 Baud
+pio run -e door_01_ota --target upload
 ```
 
 ---
 
-## Environments (platformio.ini)
+## Environments (`platformio.ini`)
 
 | Environment | Ziel | Upload |
 |-------------|------|--------|
-| `door_01_usb` | Tür 1 | USB |
+| `door_01_usb` | Tür 1 | USB (sam-ba, Doppel-Reset nötig) |
 | `door_02_usb` | Tür 2 | USB |
+| `door_01_ota` | Tür 1 | WiFi (via `ota_ip_door_01` aus secrets) |
+| `door_02_ota` | Tür 2 | WiFi (via `ota_ip_door_02` aus secrets) |
+
+---
+
+## OTA-Implementierung
+
+Der Arduino Uno R4 WiFi läuft auf `renesas-ra` — PlatformIO hat hierfür kein natives OTA-Protokoll wie `espota` (ESP32). Stattdessen:
+
+- Firmware: `jandrassy/ArduinoOTA` mit `WiFiS3` und `InternalStorage`
+- Upload-Script: `upload_ota.py` (Python, direktes HTTP auf Port 65280)
+
+**Warum kein mDNS (`tuer-01.local`)?**  
+Der ESP32-S3 WiFi-Koprozessor exponiert kein natives mDNS nach außen. Die Software-mDNS-Implementierung von `jandrassy/ArduinoOTA` via UDP-Multicast funktioniert auf verwalteten Netzwerken (Multicast-Blockierung) nicht zuverlässig. Daher wird die IP direkt in `platformio.secrets.ini` gepflegt. Langfristige Lösung: DHCP-Reservation im Router.
 
 ---
 
@@ -129,7 +160,7 @@ pio device monitor   # 9600 Baud
 | Schritt | Projekt | Status | Details |
 |---------|---------|--------|---------|
 | Legacy Arduino-Sketch | — | ✅ Archiviert | `DOOR_legacy/Programm.ino`, Arduino Uno + Ethernet |
-| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | 🟡 Nächster Schritt | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi + ArduinoOTA, `SERVER_HOST` statt IP, Legacy-API |
+| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | ✅ In Betrieb | WiFi statt Ethernet, ArduinoOTA, Legacy-API |
 | easyVerwaltung-API | `DOOR_easyVerwaltung` | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | — | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
@@ -137,12 +168,10 @@ pio device monitor   # 9600 Baud
 
 ## Offene Punkte
 
-- [ ] MAC-Adresse aus Ethernet-Shield-Aufkleber ins Repo dokumentieren
+- [ ] DHCP-Reservation im Router einrichten → feste IP, kein manuelles Pflegen von `ota_ip_door_01`
 - [ ] Reed-Kontakt-Logik verifizieren (HIGH = offen / LOW = offen?)
 - [ ] Terrassen-Taster in State Machine einbinden
-- [ ] `DOOR_legacy`: platformio.ini auf `uno_r4_wifi` einstellen, WiFiS3-Bibliothek einbinden
-- [ ] `SERVER_HOST` (Netname) statt hardcoded IP in `secret.h` — analog zu `RFID_BOX_legacy`
-- [ ] MAC-Adresse aus Ethernet-Shield-Aufkleber sichern (für Dokumentation), Shield danach entfernen
+- [ ] Migration auf `DOOR_easyVerwaltung` (neue API)
 
 ---
 
