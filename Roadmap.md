@@ -79,7 +79,24 @@
 
 🟡 = sofort anpackbar &nbsp;·&nbsp; ✅ = abgeschlossen &nbsp;·&nbsp; 🎯 = gemeinsamer Meilenstein
 
-**⚙️ RFID Box und RFID Door**
+**🆕 Machine Node und Smart Terminal**
+```mermaid
+%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
+flowchart TB
+    subgraph Machine_Node [Machine Node · Pico W]
+        ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
+        style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
+        style devkit fill:#f59e0b,color:#fff,stroke:#d97706
+    end
+
+    subgraph Smart_Terminal [Smart Terminal · Raspberry Pi]
+        stkit["🟡 Dev-Kit aufbauen"] --> docker["Docker Stack"] --> image["SD-Image Build"] --> gcode["G-Code Handling"] --> ms --> accounting["Abrechnungssystem"]
+        style stkit fill:#f59e0b,color:#fff,stroke:#d97706
+        style ms    fill:#6366f1,color:#fff,stroke:#4f46e5
+    end
+```
+
+**⚙️ RFID Box, RFID Door und Lasersaur HMI**
 ```mermaid
 %%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
 flowchart TB
@@ -98,17 +115,6 @@ flowchart TB
         style dflash2 fill:#f59e0b,color:#fff,stroke:#d97706
         style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
     end
-```
-
-**🆕 Machine Node und Lasersaur HMI**
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
-flowchart TB
-    subgraph Machine_Node [Machine Node · Pico W]
-        ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
-        style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
-        style devkit fill:#f59e0b,color:#fff,stroke:#d97706
-    end
 
     subgraph Lasersaur_HMI [Lasersaur HMI · Arduino Mega]
         slegacy["✅ Legacy archiviert"] --> spio["🟡 PlatformIO Migration"] --> ms --> seasy["easyVerwaltung API"]
@@ -116,13 +122,4 @@ flowchart TB
         style spio    fill:#f59e0b,color:#fff,stroke:#d97706
         style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
     end
-```
-
-**🖥️ Smart Terminal**
-```mermaid
-%%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
-flowchart TB
-    stkit["🟡 Dev-Kit aufbauen"] --> docker["Docker Stack"] --> image["SD-Image Build"] --> gcode["G-Code Handling"] --> ms(["🎯 easyVerwaltung"]) --> accounting["Abrechnungssystem"]
-    style stkit fill:#f59e0b,color:#fff,stroke:#d97706
-    style ms    fill:#6366f1,color:#fff,stroke:#4f46e5
 ```
