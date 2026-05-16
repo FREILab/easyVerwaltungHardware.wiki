@@ -105,4 +105,5 @@ Das Backend lädt die Datei beim Start und wiederholt das Polling periodisch. Ä
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
 * [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
+* [User Stories](Smart-Terminal-‐-3D-Print-Server-‐-User-Stories)
 * [Roadmap & Projektstatus](Roadmap)
