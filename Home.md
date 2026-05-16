@@ -33,4 +33,7 @@ Die Dokumentation ist in thematische Bereiche gegliedert, um einen schnellen Zug
 
 *   **[Roadmap & Projektstatus](Roadmap)**: Einblick in den aktuellen Fortschritt und offene Aufgaben.
 *   **Migrationspfad**: Von der alten RFID-Box zur neuen Machine-Node-Architektur — siehe [Machine Node](Machine-Node-‐-Dokumentation-und-Entwicklung#migrationspfad-von-der-alten-rfid-box-zum-machine-node).
+*   **[Infrastruktur: Proxmox-Share](Infrastruktur-‐-Proxmox-Share)**: Gemeinsamer Update-Ablageort für Nodes und Terminals — Share-Struktur, Manifest-Format, CI-Ablauf.
+*   **[Deployment & Betrieb: Machine Node](Deployment-‐-Machine-Node)**: Firmware-Deployment via Share/OTA, Fleet-Management für 30 Nodes.
+*   **[Deployment & Betrieb: Smart Terminal](Deployment-‐-Smart-Terminal)**: Docker-Deployment via Share, SD-Recovery, First-Boot-UX, Proxmox+GPIO, Repo-Struktur.
 

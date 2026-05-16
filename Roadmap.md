@@ -47,6 +47,7 @@
 | OTA-Firmware | 📋 Geplant | WDT, WiFi-Reconnect, Stabilität — direkt easyVerwaltung-ready |
 | easyVerwaltung-API | 📋 Geplant | `POST /api/service/machine/login`, API-Client |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau |
+| OTA-Fleet-Management | 📋 Geplant (zuletzt) | Manifest-Server, Kanal-Rollouts für 30 Nodes — erst wenn easyVerwaltung auf einem Node produktiv läuft |
 
 ## Lasersaur HMI (Arduino Mega)
 
@@ -84,9 +85,10 @@
 %%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
 flowchart TB
     subgraph Machine_Node [Machine Node · Pico W]
-        ms(["🎯 easyVerwaltung"]) --> devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> pcb["Custom PCB"]
+        devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> ms(["🎯 easyVerwaltung\nauf Node"]) --> pcb["Custom PCB"] --> fleet["OTA Fleet-Management\n(zuletzt, 30 Nodes)"]
         style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
         style devkit fill:#f59e0b,color:#fff,stroke:#d97706
+        style fleet  fill:#94a3b8,color:#fff,stroke:#64748b
     end
 
     subgraph Smart_Terminal [Smart Terminal · Raspberry Pi]

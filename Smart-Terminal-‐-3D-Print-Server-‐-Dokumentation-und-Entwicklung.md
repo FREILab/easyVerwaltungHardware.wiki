@@ -11,7 +11,7 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung des Smart Terminals. Er 
 |-------------|--------|---------|
 | Spezifikation (UI/UX, Feature-Set) | ✅ Abgeschlossen | Vollständige Feature-Spezifikation inkl. UI/UX |
 | Dev-Kit aufbauen | 🔄 In Entwicklung | Raspberry Pi aufsetzen, Docker-Stack zum Laufen bringen |
-| Docker-Stack-Design | 📋 Geplant | Proxy, Accounting, UI, Device-Agent |
+| Docker-Stack-Design | 📋 Geplant | Backend (Python/FastAPI), UI (nginx), Device-Agent (Python) |
 | SD-Image-Build | 📋 Geplant | pi-gen-basiertes Image mit Kiosk-Modus |
 | G-Code Handling | 📋 Geplant | G-Code-Verarbeitung und Weiterleitung an Drucker |
 | Abrechnungssystem (easyVerwaltung) | 📋 Geplant | Druckjobs erfassen und über easyVerwaltung abrechnen |
@@ -42,16 +42,15 @@ Der Broker emuliert die PrusaLink-Schnittstelle der echten Drucker. Aus Sicht de
 
 ## Software-Architektur
 
-Der Stack läuft containerisiert auf einem Raspberry Pi. Die genaue Technologiewahl ist offen — folgende Zuständigkeiten müssen abgedeckt sein:
+Drei Docker-Container auf dem Raspberry Pi:
 
-| Komponente | Aufgabe |
-|------------|---------|
-| **Proxy** | Nimmt G-Code-Uploads vom Slicer entgegen, puffert Jobs in der Staging-Queue |
-| **UI** | Touch-Oberfläche für Job-Auswahl, RFID-Session und Guthabenverwaltung |
-| **Accounting** | Kommuniziert mit der easyVerwaltung-API: Guthaben prüfen, Buchung auslösen |
-| **Device-Agent** | Heartbeat, Gesundheitsstatus, Update-Kanal |
+| Container | Sprache | Aufgabe |
+|-----------|---------|---------|
+| **backend** | Python / FastAPI | Hauptprogramm: PrusaLink-Emulation, Job-Queue, RFID-Session-Management, easyVerwaltung-API, Printer-Forwarding |
+| **ui** | HTML / JS / CSS + nginx | Kiosk-Frontend — reine Darstellung, kommuniziert mit `backend` per REST |
+| **device-agent** | Python | Hardware-HAL: RFID (SPI), GPIO (Relais), I²C — exponiert Events per WebSocket, Commands per REST |
 
-Das Host-OS ist ein schlankes Raspberry-Pi-Image, das den Docker-Stack beim Boot startet und einen Kiosk-Browser öffnet.
+Der Kiosk-Browser läuft auf dem Host-OS (Chromium, DSI-Display) und öffnet `localhost:80` — die UI des `ui`-Containers.
 
 ---
 
@@ -73,11 +72,32 @@ Die UI läuft lokal im Kiosk-Modus und muss touch-bedienbar sein.
 
 ---
 
+## Drucker-Konfiguration
+
+IP-Adressen und PrusaLink API-Tokens der vier Drucker liegen in `printers.json` auf dem Proxmox-Share — nicht im SD-Image, nicht auf dem easyVerwaltung-Server.
+
+```
+GET {OTA_MANIFEST_URL_BASE}/terminals/3d-print-server/printers.json
+```
+
+Das Backend lädt die Datei beim Start und wiederholt das Polling periodisch. Ändert sich eine IP oder ein Token, reicht es die Datei auf dem Share zu aktualisieren — kein Neustart des Pi nötig.
+
+| Feld | Beschreibung |
+|------|-------------|
+| `id` | Interner Bezeichner (z. B. `prusa-01`) |
+| `name` | Anzeigename in der UI (z. B. `Prusa MK4 #1`) |
+| `ip` | Lokale IP des Druckers |
+| `token` | PrusaLink API-Token (HTTP-Basic-Auth) |
+
+→ Format und vollständiges Beispiel: [Infrastruktur: Proxmox-Share](Infrastruktur-‐-Proxmox-Share#printersjson-3d-print-server)
+
+---
+
 ## Betrieb
 
 - Updates erfolgen per OTA: neue Container-Images werden ohne SD-Karten-Tausch eingespielt.
 - Bei schwerem Fehler: SD neu flashen, Gerät ist in Minuten wieder produktiv.
-- Gerätespezifische Konfiguration (Terminal-ID, Drucker-Mapping, API-URL) wird beim ersten Start provisioniert.
+- Gerätespezifische Konfiguration (`TERMINAL_ID`) wird beim ersten Start provisioniert; Drucker-IPs und -Tokens kommen aus `printers.json` auf dem Share.
 
 ---
 
