@@ -195,7 +195,7 @@ Ziel: Neues Gerät ohne manuellen Zwischenschritt in Betrieb nehmen.
 |---------|--------|----------|
 | **Shared** | `API_TOKEN`, `API_URL`, `OTA_MANIFEST_URL`, `OTA_CHANNEL` | Im SD-Image eingebacken — via GitHub Secrets beim CI-Build |
 | **Gerätespezifisch** | `TERMINAL_ID` | Beim First-Boot über die Touch-UI eingeben |
-| **Serverseitig** | Drucker-IPs, Drucker-Mapping | Zur Laufzeit vom easyVerwaltung-Server per API — nicht lokal gespeichert |
+| **Share-basiert (3D-Print-Server)** | Drucker-IPs, Drucker-Mapping | `printers.json` auf dem Proxmox-Share (wird vom Backend geladen), nicht im SD-Image |
 
 Der manuelle Copy-Schritt (`terminal.env` auf Boot-Partition) entfällt vollständig.
 
@@ -242,8 +242,11 @@ Shared Secrets werden beim CI-Build als `base.env` ins Image gebacken — landen
 ```bash
 cat /etc/smart-terminal/base.env > /opt/smart-terminal/config/terminal.env
 echo "TERMINAL_ID=${TERMINAL_ID}" >> /opt/smart-terminal/config/terminal.env
-# Drucker-IPs: nicht lokal — kommen zur Laufzeit vom easyVerwaltung-Server.
+# Drucker-IPs: nicht lokal im terminal.env — kommen aus printers.json auf dem Proxmox-Share.
 ```
+
+Hinweis: Der 3D-Print-Server nutzt aktuell den share-basierten `printers.json`-Pfad.
+Eine spaetere API-basierte Druckerzuordnung fuer andere Terminal-Rollen bleibt davon unberuehrt.
 
 ---
 
@@ -380,7 +383,7 @@ software/SmartTerminal_3D_Print/         (im Haupt-Repo easyVerwaltungHardware)
 │   └── terminal.example.env             ← Vorlage (gitignoriert: terminal.env)
 │
 └── scripts/
-    ├── first-boot.sh                    ← liest /boot/terminal.env, startet Stack
+  ├── first-boot.sh                    ← merged /etc/smart-terminal/base.env (+ Legacy-Fallback /boot/terminal.env), startet Stack
     └── update-check.sh                  ← Systemd-Timer, stündlich
 ```
 
