@@ -94,12 +94,6 @@ stateDiagram-v2
 	end note
 ```
 
-...existing code...
-...existing code...
-
-- **PC sendet Job per PrusaSlicer → Upload & Print:** Terminal piepst, neuer Job erscheint oben in der Warteschlange.
-- **Job-TTL läuft ab (5 min):** Job verschwindet automatisch aus der Warteschlange. Befindet sich der Nutzer gerade im Druckflow für diesen Job, wird er mit einer Fehlermeldung zurück zur Warteschlange geleitet.
-
 ---
 
 ## US-01a: Persönlicher Druck — Guthaben vorhanden
