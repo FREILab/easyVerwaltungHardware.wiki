@@ -32,7 +32,7 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 
 ## Technische Leitplanken
 
-* **Controller-Klasse:** RP2040-basierter Node (z. B. Pico 2 WH).
+* **Controller-Klasse:** ESP32-S3-WROOM-1-N16R8 (genuine Espressif, PCB-Antenne integriert).
 * **Firmware-Prinzip:** Klare Zustandslogik mit Watchdog-Absicherung.
 * **Backend-Kopplung:** Stateless Validierung gegen easyVerwaltung-API.
 * **Wartung:** Einheitliche Firmware-Basis plus konfigurierbare Geraeteparameter.
@@ -66,14 +66,13 @@ firmware/
 │   │
 │   ├── DOOR_easyVerwaltung/           # 📋 Geplant (Arduino Uno R4, neue API)
 │   │
-│   └── MachineNode/                   # 🔄 In Entwicklung (RP2040/Pico W, C++)
-│       ├── src/                       #   Modularer C++-Code
-│       │   ├── main/main.cpp          #   Einstiegspunkt
-│       │   ├── core/                  #   RFIDNode, StateMachine
-│       │   ├── rfid/                  #   Pn532Reader (PN532 via I2C)
-│       │   └── services/              #   API-Client, OTA-Manager
-│       ├── include/                   #   Konfiguration
-│       └── platformio.ini
+│   └── MachineNode_legacy/            # 🔄 In Entwicklung (ESP32-S3, PlatformIO)
+│       ├── src/
+│       │   └── main.cpp               #   Arduino-Sketch (WiFi, OTA, State Machine, PN532)
+│       ├── include/
+│       │   ├── settings.h             #   Maschinen-Konfiguration + SPI-Pins
+│       │   └── secret.h               #   Credentials (gitignoriert)
+│       └── platformio.ini             #   Environments pro Gerät, Secrets-Include
 
 hardware/
 └── RFIDBOX_Poc/                       # KiCad, CAD, BOM für die RFID-Box
@@ -111,13 +110,13 @@ Eine RFID-Box (ESP32) mit der easyVerwaltung-API. Implementierung vorhanden, mus
 Die neue API ist spezifiziert in `docs/reference/embedded-machine-client-requirements.md`.
 
 ### Phase 3: MachineNode (in Entwicklung)
-Neue Architektur für RP2040 (Pico W / Pico 2 WH):
-- **Dev-Kit aufbauen** — Pico W mit PN532 verdrahten und Firmware-Grundgerüst zum Laufen bringen
-- **Modularer Aufbau**: RFIDNode-Klasse, Pn532Reader, ApiClient
-- **PN532 via I2C** statt MFRC522 (mehr Features, weniger Pins)
-- **ArduinoJson** für API-Kommunikation
-- **OTA-Update-Manager** für Fleet-Management
-- **Custom PCB** mit 230V-Relais und Hutschienenmontage
+Neue Architektur auf Basis **ESP32-S3-WROOM-1-N16R8** (genuine Espressif-Modul, kein Clone-Problem):
+- **Dev-Kit aufbauen** — ESP32-S3-WROOM-1-N16R8 (Pins angelötet) mit PN532 verdrahten und Firmware-Grundgerüst zum Laufen bringen
+- **PlatformIO + Arduino Framework** — identischer Stack wie RFID_BOX_legacy, keine CMake-Komplexität
+- **PN532 via SPI** für RFID-Authentifizierung
+- **ArduinoOTA** für Firmware-Updates über WLAN (wie RFID-Boxen)
+- **16 MB Flash** — 2× OTA-Partition à ~7 MB, komfortabler Headroom
+- **Custom PCB** mit 230V-Relais, Hutschienenmontage und integrierter PCB-Antenne
 
 ---
 
@@ -171,6 +170,18 @@ build_flags =
 ```
 
 `auth_permanent` hält die Maschine nur frei solange die Karte anliegt und prüft den Server kontinuierlich. `auth_onetime` schaltet nach einmaligem Einlesen frei. Secrets (WLAN, Server-Hostname, Auth-Token) kommen aus `platformio.secrets.ini` (nicht in Git) und werden als Build-Flags injiziert.
+
+---
+
+## Hardware-Entscheidung: ESP32-S3 statt Pico W
+
+Die ursprüngliche Planung sah den Raspberry Pi Pico 2 W (RP2040) mit Pico SDK + CMake vor. Dieser Ansatz wurde verworfen, weil:
+
+- **OTA zu komplex:** RP2040 hat kein eingebautes OTA-Subsystem — jede Update-Logik musste selbst implementiert werden (`ota.c`).
+- **Anderer Stack:** Pico SDK + CMake ist inkompatibel mit dem bewährten PlatformIO+ArduinoOTA-Workflow der RFID-Boxen.
+- **Clone-Problem:** Die bisherigen ESP32-Nodes (Clones) sterben in der Maschinenumgebung weg. Lösung: genuine Espressif-Module (ESP32-S3-WROOM-1-N16R8) direkt von Mouser/Digikey.
+
+Der ESP32-S3-WROOM-1-N16R8 bietet denselben PlatformIO+ArduinoOTA-Stack wie die RFID-Boxen — ohne Mehraufwand.
 
 ---
 

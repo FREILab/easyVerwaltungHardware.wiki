@@ -39,15 +39,15 @@
 | easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
-## Machine Node (Pico W)
+## Machine Node (ESP32-S3)
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
-| Dev-Kit aufbauen | 🔄 In Entwicklung | Pico W + PN532 verdrahten, Firmware-Grundgerüst |
-| OTA-Firmware | 📋 Geplant | WDT, WiFi-Reconnect, Stabilität — direkt easyVerwaltung-ready |
+| Dev-Kit aufbauen | 🔄 In Entwicklung | ESP32-S3-WROOM-1-N16R8 (Pins angelötet) + PN532 (SPI) verdrahten, PlatformIO-Grundgerüst |
+| OTA-Firmware (Phase 1) | 📋 Geplant | ArduinoOTA + WDT + WiFi-Reconnect — identisch zum RFID_BOX_legacy-Stack |
 | easyVerwaltung-API | 📋 Geplant | `POST /api/service/machine/login`, API-Client |
-| Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau |
-| OTA-Fleet-Management | 📋 Geplant (zuletzt) | Manifest-Server, Kanal-Rollouts für 30 Nodes — erst wenn easyVerwaltung auf einem Node produktiv läuft |
+| Custom PCB | 📋 Geplant | ESP32-S3-WROOM-1-N16R8, 230V-Relais, Hutschienenmontage |
+| OTA-Fleet-Management (Phase 2) | 📋 Geplant (zuletzt) | Manifest-Server, Kanal-Rollouts für 30 Nodes — erst wenn easyVerwaltung auf einem Node produktiv läuft |
 
 ## Lasersaur HMI (Arduino Mega)
 
@@ -84,8 +84,8 @@
 ```mermaid
 %%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
 flowchart TB
-    subgraph Machine_Node [Machine Node · Pico W]
-        devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst"] --> fwota["OTA Firmware"] --> apiclient["easyVerwaltung API-Client"] --> ms(["🎯 easyVerwaltung\nauf Node"]) --> pcb["Custom PCB"] --> fleet["OTA Fleet-Management\n(zuletzt, 30 Nodes)"]
+    subgraph Machine_Node [Machine Node · ESP32-S3]
+        devkit["🟡 Dev-Kit aufbauen"] --> fwbase["Firmware Grundgerüst\n(PlatformIO + ArduinoOTA)"] --> fwota["OTA Firmware\n(Phase 1)"] --> apiclient["easyVerwaltung API-Client"] --> ms(["🎯 easyVerwaltung\nauf Node"]) --> pcb["Custom PCB\n(WROOM-1-N16R8)"] --> fleet["OTA Fleet-Management\n(Phase 2, 30 Nodes)"]
         style ms     fill:#6366f1,color:#fff,stroke:#4f46e5
         style devkit fill:#f59e0b,color:#fff,stroke:#d97706
         style fleet  fill:#94a3b8,color:#fff,stroke:#64748b

@@ -17,7 +17,7 @@ Diese Seite fasst die beiden Entwicklungs-Kits kompakt zusammen.
 
 Kompakter Laboraufbau auf isolierender Grundplatte mit klarer Trennung in zwei Zonen:
 * **Links (High-Voltage-Zone):** Trafo, Relais und 230V-Klemmen.
-* **Rechts (Logic-Zone):** Pico W, NFC-Reader, OLED und Debug-Anschluesse.
+* **Rechts (Logic-Zone):** ESP32-S3-WROOM-1-N16R8 (Pins angelötet), PN532-Reader, OLED und Debug-Anschluesse.
 * **Signalfluss:** RFID-Scan -> API-Check -> Relais-Freigabe -> Statusanzeige auf OLED/LED.
 
 ### Architektur-Bild
@@ -34,8 +34,8 @@ Kompakter Laboraufbau auf isolierender Grundplatte mit klarer Trennung in zwei Z
 | | DC/DC-Wandler (5 V) | TSR 1E, 1 A, 7-36/5.0 VDC |
 | | DC/DC-Wandler (3,3 V) | R-78, 4,5-36 Vin, 3,3 Vout, 1000 mA |
 | | Sicherungshalter | SCI 5x20 mm, Kabelmontage |
-| **Mikrocontroller** | Zentraleinheit | Raspberry Pi Pico 2 WH (RP235x, WiFi, microUSB) |
-| **Sensorik & Eingabe** | RFID/NFC-Modul | PN532 (UART / I2C / SPI), inkl. Karte & Dongle |
+| **Mikrocontroller** | Zentraleinheit | ESP32-S3-WROOM-1-N16R8 (16 MB Flash, PCB-Antenne, Pins angelötet) |
+| **Sensorik & Eingabe** | RFID/NFC-Modul | PN532 (SPI), inkl. Karte & Dongle |
 | | Bedienelemente | 5x Tastermodul (bunte Drucktaster) |
 | **Anzeige & Akustik** | Display | 0.91" 128x32 OLED Modul (weiß), I2C Interface |
 | | LED-Ring | NeoPixel Ring mit 12 WS2812 5050 RGB LEDs |

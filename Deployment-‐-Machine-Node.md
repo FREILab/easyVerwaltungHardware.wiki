@@ -1,108 +1,96 @@
 # Deployment & Betrieb: Machine Node
 
-Machine Nodes sind eigenständige Embedded-Geräte (RP2040, ESP32) ohne Betriebssystem. Das komplette Verhalten steckt in der Firmware-Binary — kein Docker, kein Linux, keine Registry.
+Machine Nodes sind eigenständige Embedded-Geräte (ESP32-S3) ohne Betriebssystem. Das komplette Verhalten steckt in der Firmware-Binary — kein Docker, kein Linux, keine Registry.
 
-**Flottengröße: ~30 Nodes.** Manuelles Flashen ist bei dieser Anzahl ausgeschlossen. OTA ist keine optionale Funktion, sondern Betriebsvoraussetzung.
-
----
-
-## Deployment-Modell
-
-```
-Mac (VS Code + PlatformIO) → git push → GitHub Actions → .bin-Artefakte → Manifest-Server → Nodes (OTA selbst-initiiert)
-```
-
-1. Entwickler editiert Firmware in VS Code (PlatformIO-Projekt unter `firmware/projects/`).
-2. Push auf `main` triggert GitHub Actions: baut `.bin`-Dateien für alle Environments und Zielplattformen.
-3. CI legt die Binaries + ein `manifest.json` auf den Manifest-Server (Netzwerk-Share oder HTTP-Server auf Proxmox).
-4. Jeder Node prüft beim Boot und in regelmäßigen Intervallen den Manifest-Server auf neue Versionen.
-5. Update verfügbar → Node lädt Binary, verifiziert Prüfsumme, flasht sich selbst, startet neu.
-
-Kein manueller Eingriff an den Nodes nötig.
+**Flottengröße: ~30 Nodes.** Manuelles Flashen ist bei dieser Anzahl auf Dauer ausgeschlossen. OTA ist Betriebsvoraussetzung — der Weg dorthin ist zweiphasig.
 
 ---
 
-## OTA-Manifest-Server
+## OTA-Phasen
 
-Der Manifest-Server ist das Herzstück des Fleet-Managements. Er ist ein einfacher HTTP-Fileserver — keine Datenbank, kein spezielles Tool.
+| Phase | OTA-Mechanismus | Status |
+|-------|----------------|--------|
+| **Phase 1** | ArduinoOTA — Entwickler pusht direkt per `espota` auf einzelne Nodes | 🔄 Aktuell |
+| **Phase 2** | Manifest-Server — Nodes ziehen selbstständig neue Firmware vom Server | 📋 Geplant |
 
-### Struktur
+Phase 1 ist identisch zum OTA-Stack der RFID-Boxen und sofort einsatzbereit. Phase 2 kommt, wenn die Flotte wächst und manuelles Node-für-Node-Update nicht mehr praktikabel ist.
+
+---
+
+## Phase 1: ArduinoOTA (aktuell)
+
+```
+Mac (VS Code + PlatformIO) → pio run -e lathe_01_ota --target upload → Node via espota
+```
+
+1. Entwickler editiert Firmware in VS Code (PlatformIO-Projekt `firmware/projects/MachineNode_legacy/`).
+2. Environment auswählen und OTA-Upload starten: `pio run -e lathe_01_ota --target upload`
+3. PlatformIO baut die Binary und überträgt sie per `espota` direkt auf den Node.
+4. Node flasht sich selbst und startet neu — kein USB, kein physischer Zugang nötig.
+
+Für einen initialen Flash (neues Gerät oder Fallback) per USB:
+```
+pio run -e lathe_01_usb --target upload
+```
+
+---
+
+## Phase 2: Manifest-Server-OTA (geplant)
+
+Wenn manuelles Node-für-Node-Update nicht mehr skaliert, übernimmt ein selbst-initiierter Pull-Mechanismus:
+
+```
+git push → GitHub Actions → .bin-Artefakte → Manifest-Server → Nodes (OTA selbst-initiiert)
+```
+
+1. Push auf `main` triggert GitHub Actions: baut `.bin`-Dateien für alle Environments.
+2. CI legt Binaries + `manifest.json` auf einem einfachen HTTP-Server (nginx im LXC auf Proxmox).
+3. Jeder Node prüft beim Boot und periodisch den Manifest-Server auf neue Versionen.
+4. Update verfügbar → Node lädt Binary, verifiziert SHA256, flasht sich selbst, startet neu.
+
+### Manifest-Struktur (Vorschau)
 
 ```
 /ota/
-  manifest.json          ← Versions-Index für alle Kanäle und Plattformen
+  manifest.json
   stable/
-    rp2040/v1.4.bin
-    rp2040/v1.4.sha256
-    esp32/v1.4.bin
-    esp32/v1.4.sha256
+    esp32s3/v1.4.bin
+    esp32s3/v1.4.sha256
   beta/
-    rp2040/v1.5-rc1.bin
-    ...
+    esp32s3/v1.5-rc1.bin
 ```
-
-### `manifest.json` (Beispiel)
 
 ```json
 {
   "stable": {
-    "rp2040": { "version": "1.4", "url": "/ota/stable/rp2040/v1.4.bin", "sha256": "abc123..." },
-    "esp32":  { "version": "1.4", "url": "/ota/stable/esp32/v1.4.bin",  "sha256": "def456..." }
-  },
-  "beta": {
-    "rp2040": { "version": "1.5-rc1", "url": "/ota/beta/rp2040/v1.5-rc1.bin", "sha256": "..." }
+    "esp32s3": { "version": "1.4", "url": "/ota/stable/esp32s3/v1.4.bin", "sha256": "abc123..." }
   }
 }
 ```
 
-### Kanal-System
+### Rollout-Strategie bei 30 Nodes
 
-| Kanal | Empfänger | Zweck |
-|-------|-----------|-------|
-| `stable` | Alle Produktivnodes | Getestete Releases |
-| `beta` | Ausgewählte Testnodes | Vorabversionen validieren |
-| `canary` | 1–2 Nodes | Riskante Änderungen zuerst testen |
-
-Jeder Node kennt seinen Kanal als Build-Flag (`-DOTA_CHANNEL=\"stable\"`). Ein Rollout zu `stable` betrifft damit alle 30 Nodes — ein Rollout zu `canary` nur die explizit konfigurierten.
-
-### Infrastruktur
-
-Der Manifest-Server läuft auf Proxmox — entweder als:
-- **Netzwerk-Share** (NFS/SMB): CI legt Dateien direkt ab, Nodes mounten oder fetchen per HTTP
-- **Einfacher HTTP-Server** (nginx im LXC, ~10 Minuten Setup): Nodes fetchen `manifest.json` per HTTP
-
-Der HTTP-Ansatz ist vorzuziehen — Nodes können per Standard-HTTP-Client das Manifest abfragen, ohne Share-Mounting-Logik in der Firmware.
-
----
-
-## Rollout-Strategie bei 30 Nodes
-
-30 Nodes gleichzeitig zu updaten birgt das Risiko, dass ein Bug die gesamte Flotte lahmlegt.
-
-**Empfohlene Reihenfolge:**
-
-1. Binary auf `canary` schieben → 1–2 Testnodes updaten, 24h beobachten.
-2. Auf `beta` schieben → 5–10 Nodes, 48h beobachten.
-3. Auf `stable` schieben → restliche Flotte updated sich automatisch in den nächsten Reboot-Zyklen.
-
-Nodes updaten nicht sofort, sondern beim nächsten geplanten Check (z. B. beim Boot oder stündlich). Das verteilt den Download-Traffic natürlich.
+| Schritt | Kanal | Umfang | Wartezeit |
+|---------|-------|--------|-----------|
+| 1 | `canary` | 1–2 Testnodes | 24 h |
+| 2 | `beta` | 5–10 Nodes | 48 h |
+| 3 | `stable` | restliche Flotte | automatisch |
 
 ---
 
 ## Rollback
 
-Jeder Node kennt seine aktuell laufende Version. Bei einem fehlgeschlagenen Flash oder einem Boot-Loop nach Update:
+- **Phase 1:** Altes Environment erneut per `espota` aufspielen.
+- **Phase 2 (Soft):** Manifest-Server zeigt wieder alte Version als `stable` → Nodes updaten sich zurück.
+- **Hard-Rollback:** USB-Flash vor Ort — < 5 Minuten pro Gerät.
 
-- **Soft-Rollback:** Manifest-Server zeigt wieder die alte Version als `stable` → Nodes updaten sich zurück beim nächsten Check.
-- **Hard-Rollback (Einzelgerät):** USB-Flash vor Ort — dauert < 5 Minuten pro Gerät.
-
-Ein A/B-Partition-Schema (wie bei Android) ist auf RP2040 nicht ohne Weiteres umsetzbar. Der `OtaUpdateManager` im MachineNode-Projekt muss deshalb den Flash-Vorgang absichern (Prüfsumme vor dem Neustart verifiziern).
+ESP32-S3 unterstützt native OTA-Partitionen (2× ~7 MB bei 16 MB Flash) — kein selbstgebauter Bootloader nötig.
 
 ---
 
 ## Gerätekonfiguration
 
-Jeder Node hat ein eigenes PlatformIO-Environment in `platformio.ini`. Maschinenname, Machine-ID, OTA-Hostname, Auth-Typ und OTA-Kanal sind versioniert im Repo — kein Spezialwissen auf dem Gerät selbst.
+Jeder Node hat ein eigenes PlatformIO-Environment in `platformio.ini`. Maschinenname, Machine-ID, OTA-Hostname und Auth-Typ sind versioniert im Repo — kein Spezialwissen auf dem Gerät selbst.
 
 ```ini
 [pair_lathe_01]
@@ -112,7 +100,14 @@ build_flags =
     -DMACHINE_NAME=\"lathe\"
     -DMACHINE_ID=\"lathe-01\"
     -DOTA_HOSTNAME=\"lathe-01\"
-    -DOTA_CHANNEL=\"stable\"
+
+[env:lathe_01_usb]
+extends = pair_lathe_01
+
+[env:lathe_01_ota]
+extends = pair_lathe_01
+upload_protocol = espota
+upload_port = lathe-01.local
 ```
 
 Secrets (WLAN-Passwort, Service-Token, Server-Hostname) kommen aus `platformio.secrets.ini` — gitignoriert, pro Entwicklermaschine manuell anlegen.
@@ -123,11 +118,11 @@ Secrets (WLAN-Passwort, Service-Token, Server-Hostname) kommen aus `platformio.s
 
 > Ziel: Neuer Node in < 10 Minuten wieder produktiv.
 
-1. Neue Hardware (Pico W / ESP32) per USB anschließen.
-2. Passendes Environment wählen (`pair_lathe_01`, etc.): `pio run -e pair_lathe_01 --target upload`
-3. Ab da ist der Node im Netz und updated sich selbst weiter per OTA.
+1. Neue Hardware (ESP32-S3-WROOM-1-N16R8) per USB anschließen.
+2. Passendes Environment wählen und flashen: `pio run -e lathe_01_usb --target upload`
+3. Ab da ist der Node im Netz und updatebar per ArduinoOTA (Phase 1) bzw. selbstständig per Manifest (Phase 2).
 
-**Spare-Hardware vorhalten:** 3–5 vorbereitete Boards (Pico W / ESP32) im Schrank — nur flashen, Stecker umstecken, fertig.
+**Spare-Hardware vorhalten:** 3–5 vorbereitete ESP32-S3-Boards im Schrank — nur flashen, Stecker umstecken, fertig.
 
 ---
 
@@ -139,10 +134,9 @@ Jeder Node meldet seine aktuelle Firmware-Version bei jedem API-Heartbeat an die
 
 ## Serveradresse: Hostname statt IP
 
-```cpp
-// platformio.secrets.ini
--DSERVER_HOST=\"dashboard.intern\"
--DOTA_SERVER=\"ota.intern\"
+```ini
+; platformio.secrets.ini
+server_ip = dashboard.intern
 ```
 
 Server-Wechsel erfordert keinen Reflash der 30 Nodes — nur DNS anpassen.
