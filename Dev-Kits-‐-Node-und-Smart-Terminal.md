@@ -11,7 +11,7 @@ Diese Seite fasst die beiden Entwicklungs-Kits kompakt zusammen.
 
 ---
 
-## 1) Node DevKit
+## 1) Machine Node DevKit
 
 ### Bild-Beschreibung
 
