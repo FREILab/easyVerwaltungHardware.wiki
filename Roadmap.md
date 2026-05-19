@@ -6,10 +6,13 @@
 
 ## Gesamtsystem
 
+> **Hinweis:** easyVerwaltung läuft aktuell als **internes Testsystem**. Die Open Beta ist der nächste große Meilenstein — erst danach wird die Plattform für den regulären Betrieb freigegeben.
+
 | Phase | Status | Beschreibung |
 |-------|--------|-------------|
 | **Phase 0: Legacy** | ✅ Abgeschlossen | Alte RFID-Box (ESP32, Arduino IDE, MFRC522, proprietäre API) |
 | **Phase 1: Foundation** | 🔄 Aktiv | PlatformIO-Migration, OTA, Hostname-Migration, neue API |
+| **🎯 Open Beta** | 📋 Nächster Meilenstein | easyVerwaltung geht vom Testsystem in den offenen Betrieb — Voraussetzung: stabile API, Health-Check, mind. ein Node produktiv |
 | **Phase 2: Modularisierung** | 📋 Geplant | MachineNode mit RP2040, lib/ProjectAPI, OTA-Fleet-Management |
 | **Phase 3: Skalierung** | 📋 Geplant | Multi-Node-Flotte, Smart-Terminal-Integration, CI/CD |
 
@@ -24,7 +27,7 @@
 | OTA-Integration | ✅ Abgeschlossen | `ArduinoOTA` aktiv, jeder Node hat eigenen OTA-Hostname |
 | IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
 | Alle RFID-Box-Nodes auf OTA-Firmware flashen | 🟡 Nächster Schritt | Alle physischen Geräte mit `RFID_BOX_legacy`-Firmware bespielen |
-| easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 📋 Geplant | Implementiert, ungetestet — auf Hardware validieren |
+| easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 🔄 In Entwicklung | Erster Login-Durchlauf erfolgreich (`rfid-box/v0.1.0`), Health-Check serverseitig offen ([#60](https://github.com/FREILab/easyVerwaltung/issues/60)) |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
 ## RFID Door (Arduino Uno R4)
@@ -103,10 +106,11 @@ flowchart TB
 %%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
 flowchart TB
     subgraph RFID_Box [RFID Box · ESP32]
-        ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["easyVerwaltung API"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
+        ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["🔄 easyVerwaltung API\n(Login ✅, Health-Check offen)"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
         style ota     fill:#22c55e,color:#fff,stroke:#16a34a
         style eflash  fill:#f59e0b,color:#fff,stroke:#d97706
         style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
+        style easy    fill:#3b82f6,color:#fff,stroke:#2563eb
     end
 
     subgraph RFID_Door [RFID Door · Arduino Uno R4]

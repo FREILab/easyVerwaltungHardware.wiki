@@ -33,7 +33,8 @@ Die Firmware der Machine Nodes ist auf maximale Zuverlässigkeit und determinist
 
 | Projekt | Status | Hardware | API | Beschreibung |
 |---------|--------|----------|-----|-------------|
-| `RFIDBOX_PoC` | ✅ Läuft | ESP32 + MFRC522 | Alte API (GET) | PlatformIO-Migration der alten RFID-Box |
+| `RFID_BOX_legacy` | ✅ Läuft | ESP32 + MFRC522 | Alte API (GET) | PlatformIO-Migration der alten RFID-Box |
+| `RFID_BOX_easyVerwaltung` | 🔄 In Entwicklung | ESP32 + MFRC522 | Neue API (POST/JSON) | easyAPI integriert, Login-Flow validiert (`rfid-box/v0.1.0`) |
 | `MachineNodes` | 🔄 In Entwicklung | RP2040/Pico W + PN532 | Neue API (POST/JSON) | Modulare Node-Architektur |
 
 ### Migrationspfad
@@ -70,7 +71,7 @@ GET /machine_try_login/{token}/{name}/{id}/{uid}
 - Kein JSON, kein strukturiertes Session-Management
 - Wird von `RFIDBOX_PoC` verwendet
 
-### Neue API (in Entwicklung)
+### Neue API (in Betrieb — validiert auf RFID_BOX_easyVerwaltung)
 Spezifiziert in `docs/reference/embedded-machine-client-requirements.md`:
 
 ```
