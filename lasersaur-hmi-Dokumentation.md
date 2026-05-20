@@ -86,4 +86,4 @@ pio device monitor   # 115200 Baud
 
 ---
 
-Zurück zur [Roadmap](Roadmap) · [Architektur-Überblick](projekt/Architektur-Ueberblick)
+Zurück zur [Roadmap](Roadmap) · [Architektur-Überblick](Architektur-Ueberblick)

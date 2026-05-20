@@ -407,7 +407,7 @@ docker save smart-terminal-backend:latest \
 
 * [Smart Terminal: Dokumentation & Entwicklung](smart-terminal-Dokumentation)
 * [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](smart-terminal-3D-Print-Server)
-* [Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share)
+* [Infrastruktur: Proxmox-Share](Proxmox-Share)
 * [Deployment & Betrieb: Machine Node](machine-node-Deployment)
-* [Software-Entwicklung](projekt/Software-Entwicklung)
-* [Architektur-Überblick](projekt/Architektur-Ueberblick)
+* [Software-Entwicklung](Software-Entwicklung)
+* [Architektur-Überblick](Architektur-Ueberblick)

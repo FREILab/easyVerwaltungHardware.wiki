@@ -145,8 +145,8 @@ Server-Wechsel erfordert keinen Reflash der 30 Nodes — nur DNS anpassen.
 
 ## Verknüpfte Seiten
 
-* [Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share)
+* [Infrastruktur: Proxmox-Share](Proxmox-Share)
 * [Machine Node: Dokumentation & Entwicklung](machine-node-Dokumentation)
-* [Software-Entwicklung](projekt/Software-Entwicklung)
+* [Software-Entwicklung](Software-Entwicklung)
 * [Deployment & Betrieb: Smart Terminal](smart-terminal-Deployment)
-* [Architektur-Überblick](projekt/Architektur-Ueberblick)
+* [Architektur-Überblick](Architektur-Ueberblick)

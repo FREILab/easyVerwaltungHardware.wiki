@@ -177,4 +177,4 @@ Der ESP32-S3 WiFi-Koprozessor exponiert kein natives mDNS nach außen. Die Softw
 
 ---
 
-Zurück zur [Roadmap](Roadmap) · [Architektur-Überblick](projekt/Architektur-Ueberblick)
+Zurück zur [Roadmap](Roadmap) · [Architektur-Überblick](Architektur-Ueberblick)

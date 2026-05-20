@@ -89,7 +89,7 @@ Das Backend lädt die Datei beim Start und wiederholt das Polling periodisch. Ä
 | `ip` | Lokale IP des Druckers |
 | `token` | PrusaLink API-Token (HTTP-Basic-Auth) |
 
-→ Format und vollständiges Beispiel: [Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share#printersjson-3d-print-server)
+→ Format und vollständiges Beispiel: [Infrastruktur: Proxmox-Share](Proxmox-Share#printersjson-3d-print-server)
 
 ---
 
