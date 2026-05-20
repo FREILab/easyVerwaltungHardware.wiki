@@ -47,7 +47,7 @@ Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion
   * **Machine Node (RP2040):** In Entwicklung — Custom PCB mit 230V-Relais, Hutschienenmontage
 *   **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/[Modul-Name]/production/`.
 
-**[Machine Node: Dokumentation & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)**
+**[Machine Node: Dokumentation & Entwicklung](geraete/machine-node-Dokumentation)**
 
 ### Migrationspfad: Von der alten RFID-Box zum Machine Node
 
@@ -57,7 +57,7 @@ Die Entwicklung erfolgt in drei Phasen:
 2. **Neue API** (🔄 in Arbeit) — Umstellung von `GET /machine_try_login/{token}/...` auf `POST /api/service/machine/login` mit JSON-Payload und Service-Token im Header.
 3. **MachineNodes** (🔄 in Arbeit) — Neue RP2040-Architektur mit PN532-Reader, OTA-Updates und modularem C++-Code.
 
-Details zum Migrationspfad: [Machine Node: Dokumentation & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)
+Details zum Migrationspfad: [Machine Node: Dokumentation & Entwicklung](geraete/machine-node-Dokumentation)
 
 ## Smart Terminal (Mittlere Komplexität)
 Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezifische Werkstattbereiche.
@@ -66,10 +66,10 @@ Das Smart Terminal agiert als interaktives Hub für Maschinengruppen oder spezif
 *   **Technische Basis:** Raspberry Pi Architektur (Docker-basiert).
 *   **Produktionsdaten:** Gehäusezeichnungen und Hardware-Konfigurationslisten liegen unter `./hardware/smart-terminal/production/`.
 
-**[Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)**
+**[Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal-Dokumentation)**
 
 Spezialisierte Ausprägung:
-*   **3D-Print Broker:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
+*   **3D-Print Broker:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal-3D-Print-Server)
 
 ## Main Terminal (Hohe Komplexität)
 Das Main Terminal stellt die zentrale administrative Schnittstelle des Vereins dar.

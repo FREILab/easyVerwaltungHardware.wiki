@@ -10,8 +10,8 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
 * [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
-* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal-Dokumentation)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal-3D-Print-Server)
 
 ---
 
@@ -198,6 +198,6 @@ Die konkreten DevKit-Informationen (Bildbeschreibung, Architekturbild, Komponent
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
 * [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
-* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal-Dokumentation)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal-3D-Print-Server)
 * [Roadmap & Projektstatus](Roadmap)

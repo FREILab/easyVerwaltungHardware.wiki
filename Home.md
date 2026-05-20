@@ -23,17 +23,17 @@ Die Dokumentation ist in thematische Bereiche gegliedert, um einen schnellen Zug
 
 ### Projekt-Module
 
-*   **[Machine Node: Doku & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)**: Das dezentrale Steuerungsmodul für Maschinen.
-*   **[RFID Door: Doku & Entwicklung](geraete/rfid-door/Dokumentation-und-Entwicklung)**: Motorisierter Türriegel mit RFID-Auth; Arduino Uno R4 WiFi, PlatformIO-Migration geplant.
-*   **[Lasersaur HMI: Doku & Entwicklung](geraete/lasersaur-hmi/Dokumentation-und-Entwicklung)**: Sensorik-Board für den Lasersaur (Temperaturen, Druck, Wasserdurchfluss); Arduino Mega, PlatformIO-Migration geplant.
-*   **[Smart Terminal: Doku & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)**: Das interaktive Hub für Werkstattbereiche.
-*   **[Smart Terminal - 3D-Print-Server](geraete/smart-terminal/3D-Print-Server)**: Spezialisierte Variante für die 3D-Drucker-Flotte.
+*   **[Machine Node: Doku & Entwicklung](geraete/machine-node-Dokumentation)**: Das dezentrale Steuerungsmodul für Maschinen.
+*   **[RFID Door: Doku & Entwicklung](geraete/rfid-door-Dokumentation)**: Motorisierter Türriegel mit RFID-Auth; Arduino Uno R4 WiFi, PlatformIO-Migration geplant.
+*   **[Lasersaur HMI: Doku & Entwicklung](geraete/lasersaur-hmi-Dokumentation)**: Sensorik-Board für den Lasersaur (Temperaturen, Druck, Wasserdurchfluss); Arduino Mega, PlatformIO-Migration geplant.
+*   **[Smart Terminal: Doku & Entwicklung](geraete/smart-terminal-Dokumentation)**: Das interaktive Hub für Werkstattbereiche.
+*   **[Smart Terminal - 3D-Print-Server](geraete/smart-terminal-3D-Print-Server)**: Spezialisierte Variante für die 3D-Drucker-Flotte.
 
 ### Projektmanagement
 
 *   **[Roadmap & Projektstatus](Roadmap)**: Einblick in den aktuellen Fortschritt und offene Aufgaben.
-*   **Migrationspfad**: Von der alten RFID-Box zur neuen Machine-Node-Architektur — siehe [Machine Node](geraete/machine-node/Dokumentation-und-Entwicklung#migrationspfad-von-der-alten-rfid-box-zum-machine-node).
+*   **Migrationspfad**: Von der alten RFID-Box zur neuen Machine-Node-Architektur — siehe [Machine Node](geraete/machine-node-Dokumentation#migrationspfad-von-der-alten-rfid-box-zum-machine-node).
 *   **[Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share)**: Gemeinsamer Update-Ablageort für Nodes und Terminals — Share-Struktur, Manifest-Format, CI-Ablauf.
-*   **[Deployment & Betrieb: Machine Node](geraete/machine-node/Deployment)**: Firmware-Deployment via Share/OTA, Fleet-Management für 30 Nodes.
-*   **[Deployment & Betrieb: Smart Terminal](geraete/smart-terminal/Deployment)**: Docker-Deployment via Share, SD-Recovery, First-Boot-UX, Proxmox+GPIO, Repo-Struktur.
+*   **[Deployment & Betrieb: Machine Node](geraete/machine-node-Deployment)**: Firmware-Deployment via Share/OTA, Fleet-Management für 30 Nodes.
+*   **[Deployment & Betrieb: Smart Terminal](geraete/smart-terminal-Deployment)**: Docker-Deployment via Share, SD-Recovery, First-Boot-UX, Proxmox+GPIO, Repo-Struktur.
 
