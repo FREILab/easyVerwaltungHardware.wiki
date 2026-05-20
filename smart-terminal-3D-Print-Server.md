@@ -24,6 +24,7 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung des Smart Terminals. Er 
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
 * [Dev-Kits: Node und Smart Terminal](Dev-Kits)
 * [Smart Terminal: Dokumentation & Entwicklung](smart-terminal-Dokumentation)
+* [User Stories: 3D-Print-Server](smart-terminal-User-Stories)
 * [Machine Node: Dokumentation & Entwicklung](machine-node-Dokumentation)
 
 ---
