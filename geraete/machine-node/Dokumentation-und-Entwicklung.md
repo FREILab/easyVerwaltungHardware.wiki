@@ -9,9 +9,9 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
+* [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
 
 ---
 
@@ -189,7 +189,7 @@ Der ESP32-S3-WROOM-1-N16R8 bietet denselben PlatformIO+ArduinoOTA-Stack wie die 
 
 Die konkreten DevKit-Informationen (Bildbeschreibung, Architekturbild, Komponentenliste) sind zentral gepflegt unter:
 
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
+* [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
 
 ---
 
@@ -197,7 +197,7 @@ Die konkreten DevKit-Informationen (Bildbeschreibung, Architekturbild, Komponent
 
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
+* [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
 * [Roadmap & Projektstatus](Roadmap)

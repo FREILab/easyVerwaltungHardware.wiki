@@ -5,9 +5,9 @@ Diese Seite fasst die beiden Entwicklungs-Kits kompakt zusammen.
 ## Navigation
 
 * [Home](Home)
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
+* [Machine Node: Dokumentation & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
 
 ---
 

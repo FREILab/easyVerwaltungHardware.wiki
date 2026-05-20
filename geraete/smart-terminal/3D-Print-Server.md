@@ -22,9 +22,9 @@ Der 3D-Print Broker ist eine spezialisierte Ausprägung des Smart Terminals. Er 
 
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
-* [Dev-Kits: Node und Smart Terminal](Dev-Kits-‐-Node-und-Smart-Terminal)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
+* [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [Machine Node: Dokumentation & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)
 
 ---
 
@@ -89,7 +89,7 @@ Das Backend lädt die Datei beim Start und wiederholt das Polling periodisch. Ä
 | `ip` | Lokale IP des Druckers |
 | `token` | PrusaLink API-Token (HTTP-Basic-Auth) |
 
-→ Format und vollständiges Beispiel: [Infrastruktur: Proxmox-Share](Infrastruktur-‐-Proxmox-Share#printersjson-3d-print-server)
+→ Format und vollständiges Beispiel: [Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share#printersjson-3d-print-server)
 
 ---
 
@@ -104,6 +104,6 @@ Das Backend lädt die Datei beim Start und wiederholt das Polling periodisch. Ä
 ## Weiterführende Links
 * [Home](Home)
 * [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [User Stories](Smart-Terminal-‐-3D-Print-Server-‐-User-Stories)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [User Stories](geraete/smart-terminal/User-Stories-3D-Print-Server)
 * [Roadmap & Projektstatus](Roadmap)

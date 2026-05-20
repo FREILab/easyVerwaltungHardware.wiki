@@ -160,5 +160,5 @@ Drucker-IPs und PrusaLink API-Tokens liegen in einer eigenen Datei auf dem Share
 
 ## Verknüpfte Seiten
 
-* [Deployment & Betrieb: Machine Node](Deployment-‐-Machine-Node)
-* [Deployment & Betrieb: Smart Terminal](Deployment-‐-Smart-Terminal)
+* [Deployment & Betrieb: Machine Node](geraete/machine-node/Deployment)
+* [Deployment & Betrieb: Smart Terminal](geraete/smart-terminal/Deployment)

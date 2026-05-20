@@ -528,6 +528,6 @@ Kein separater Flow — der Drucker-Status ist dauerhaft in der Top-Bar der Wart
 
 ## Weiterführende Links
 
-* [3D-Print Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
+* [3D-Print Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
 * [Roadmap & Projektstatus](Roadmap)

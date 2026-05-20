@@ -405,9 +405,9 @@ docker save smart-terminal-backend:latest \
 
 ## Verknüpfte Seiten
 
-* [Smart Terminal: Dokumentation & Entwicklung](Smart-Terminal-‐-Dokumentation-und-Entwicklung)
-* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](Smart-Terminal-‐-3D-Print-Server-‐-Dokumentation-und-Entwicklung)
-* [Infrastruktur: Proxmox-Share](Infrastruktur-‐-Proxmox-Share)
-* [Deployment & Betrieb: Machine Node](Deployment-‐-Machine-Node)
-* [Software-Entwicklung](Software-Entwicklung)
-* [Architektur-Überblick](Architektur-Ueberblick)
+* [Smart Terminal: Dokumentation & Entwicklung](geraete/smart-terminal/Dokumentation-und-Entwicklung)
+* [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal/3D-Print-Server)
+* [Infrastruktur: Proxmox-Share](infrastruktur/Proxmox-Share)
+* [Deployment & Betrieb: Machine Node](geraete/machine-node/Deployment)
+* [Software-Entwicklung](projekt/Software-Entwicklung)
+* [Architektur-Überblick](projekt/Architektur-Ueberblick)

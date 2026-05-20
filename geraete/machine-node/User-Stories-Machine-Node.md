@@ -424,6 +424,6 @@ stateDiagram-v2
 
 ## Weiterführende Links
 
-* [Machine Node: Dokumentation & Entwicklung](Machine-Node-‐-Dokumentation-und-Entwicklung)
-* [Deployment & Betrieb: Machine Node](Deployment-‐-Machine-Node)
-* [Smart Terminal: User Stories 3D-Print-Server](Smart-Terminal-‐-User-Stories-3D-Print-Server)
+* [Machine Node: Dokumentation & Entwicklung](geraete/machine-node/Dokumentation-und-Entwicklung)
+* [Deployment & Betrieb: Machine Node](geraete/machine-node/Deployment)
+* [Smart Terminal: User Stories 3D-Print-Server](geraete/smart-terminal/User-Stories-3D-Print-Server)
