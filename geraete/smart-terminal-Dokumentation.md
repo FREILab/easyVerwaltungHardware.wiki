@@ -14,7 +14,7 @@ Das Smart Terminal ist die modulare Mittelstufe zwischen dem einfachen Machine N
 
 ## Geplante Ausprägungen
 
-* **3D-Print Broker & Accounting:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal-3D-Print-Server)
+* **3D-Print Broker & Accounting:** [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](smart-terminal-3D-Print-Server)
 
 Weitere Varianten können auf derselben technischen Basis ergänzt werden.
 
@@ -46,7 +46,7 @@ Details und konkrete Ausprägung sind auf der 3D-Print-Server-Seite dokumentiert
 ## Verknüpfte Seiten
 
 * Projektübersicht: [Home](Home)
-* DevKit-Uebersicht: [Dev-Kits: Node und Smart Terminal](geraete/Dev-Kits)
+* DevKit-Uebersicht: [Dev-Kits: Node und Smart Terminal](Dev-Kits)
 * Einstieg fuer neue Mitwirkende: [Onboarding: Entwicklungsstart](Onboarding-‐-Entwicklungsstart)
-* Dezentraler Knoten (Embedded): [Machine Node: Dokumentation & Entwicklung](geraete/machine-node-Dokumentation)
-* Spezifische Terminal-Ausprägung: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](geraete/smart-terminal-3D-Print-Server)
+* Dezentraler Knoten (Embedded): [Machine Node: Dokumentation & Entwicklung](machine-node-Dokumentation)
+* Spezifische Terminal-Ausprägung: [Smart Terminal - 3D-Print-Server: Dokumentation & Entwicklung](smart-terminal-3D-Print-Server)

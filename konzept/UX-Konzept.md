@@ -13,7 +13,7 @@
 - **Footer:** Am unteren Rand jedes Screens werden dauerhaft Uhrzeit und Druckerstatus (bereit, druckt, offline) angezeigt. So sind wichtige Informationen immer präsent.
 - **Top-Bar:** Zeigt ggf. den aktuellen Nutzer, Job-Infos oder Warnungen an.
 - **Fortschrittsanzeigen:** Bei allen langwierigen Aktionen (z. B. Aufladen, Druckstart, Kommunikation mit Backend) wird eine Fortschrittsanzeige (z. B. Spinner, Ladebalken oder animiertes Icon) eingeblendet, damit der Nutzer immer sieht, dass etwas passiert. Bei Datei-Uploads wird eine Prozentanzeige (z. B. „47 % hochgeladen“) verwendet, um den Fortschritt besonders transparent darzustellen.
-- **Timeout-Indikator:** Auf allen Seiten mit Timeout (z. B. RFID-Scan, Zahlungsbestätigung, Warteschlange) wird ein dezenter, aber konsistenter Timeout-Indikator angezeigt. Standard ist ein weißer, hohler Kreis, der sich im Verlauf der Zeit blau füllt (Kreis-Progressbar). So ist die verbleibende Zeit bis zum automatischen Abbruch jederzeit visuell erkennbar – auch beim Ablauf von ungenutzten Jobs.
+- **Timeout-Indikator:** Auf allen Seiten mit Timeout (z. B. RFID-Scan, Zahlungsbestätigung, Warteschlange) wird ein dezenter, aber konsistenter Timeout-Indikator angezeigt. Standard ist ei[text](about:blank#blocked)n weißer, hohler Kreis, der sich im Verlauf der Zeit blau füllt (Kreis-Progressbar). So ist die verbleibende Zeit bis zum automatischen Abbruch jederzeit visuell erkennbar – auch beim Ablauf von ungenutzten Jobs.
 
 ## Interaktionsfeedback
 
