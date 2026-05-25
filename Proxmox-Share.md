@@ -9,19 +9,21 @@ Der Proxmox-Share ist der zentrale Ablageort für alle Firmware- und Software-Ar
 ```
 /share/
 │
-├── nodes/                               ← Machine Nodes (RP2040, ESP32)
+├── nodes/                               ← Machine Nodes
+│   ├── fleet.json                       ← Node-ID → Channel + Projekt-Zuweisung (z.B. RFID_BOX_legacy)
 │   ├── manifest.json
 │   ├── stable/
-│   │   ├── rp2040/
-│   │   │   ├── v1.4.bin
-│   │   │   └── v1.4.sha256
-│   │   └── esp32/
-│   │       ├── v1.4.bin
-│   │       └── v1.4.sha256
-│   └── beta/
-│       └── rp2040/
-│           ├── v1.5-rc1.bin
-│           └── v1.5-rc1.sha256
+│   │   └── RFID_BOX_legacy/
+│   │       ├── v1.0.1.bin
+│   │       └── v1.0.1.sha256
+│   ├── beta/
+│   │   └── RFID_BOX_legacy/
+│   │       ├── v1.1.0-beta.1.bin
+│   │       └── v1.1.0-beta.1.sha256
+│   └── dev/
+│       └── RFID_BOX_legacy/
+│           ├── v1.1.0-dev.1.bin
+│           └── v1.1.0-dev.1.sha256
 │
 └── terminals/                           ← Smart Terminals (Raspberry Pi)
     ├── roles.json                       ← Rollenliste für First-Boot-Kiosk
@@ -49,14 +51,35 @@ Der Proxmox-Share ist der zentrale Ablageort für alle Firmware- und Software-Ar
 ```json
 {
   "stable": {
-    "rp2040": { "version": "1.4", "url": "/nodes/stable/rp2040/v1.4.bin", "sha256": "abc123..." },
-    "esp32":  { "version": "1.4", "url": "/nodes/stable/esp32/v1.4.bin",  "sha256": "def456..." }
+    "RFID_BOX_legacy": { "version": "1.0.1",        "url": "/nodes/stable/RFID_BOX_legacy/v1.0.1.bin",        "sha256": "..." }
   },
   "beta": {
-    "rp2040": { "version": "1.5-rc1", "url": "/nodes/beta/rp2040/v1.5-rc1.bin", "sha256": "..." }
+    "RFID_BOX_legacy": { "version": "1.1.0-beta.1", "url": "/nodes/beta/RFID_BOX_legacy/v1.1.0-beta.1.bin",  "sha256": "..." }
+  },
+  "dev": {
+    "RFID_BOX_legacy": { "version": "1.1.0-dev.1",  "url": "/nodes/dev/RFID_BOX_legacy/v1.1.0-dev.1.bin",    "sha256": "..." }
   }
 }
 ```
+
+## fleet.json (Nodes)
+
+Explizites Opt-in pro Node — nicht gelistete Nodes erhalten kein Update. Jeder Eintrag definiert Channel **und** Firmware-Projekt:
+
+```json
+{
+  "nodes": {
+    "xtool-01":        { "channel": "stable", "project": "easyVerwaltung"  },
+    "3dprinter-01":    { "channel": "stable", "project": "easyVerwaltung"  },
+    "metal-mill-01":   { "channel": "stable", "project": "RFID_BOX_legacy" },
+    "wood-bandsaw-01": { "channel": "stable", "project": "easyVerwaltung"  }
+  }
+}
+```
+
+**Testlauf auf einzelnem Node:** `"channel": "beta"` setzen → Node zieht beim nächsten Check die Testversion → nach Abnahme wieder auf `"stable"`.
+
+**Migration Legacy → easyVerwaltung:** `"project"` ändern → Device lädt beim nächsten Check automatisch die neue Firmware. Kein USB, kein physischer Zugriff. Rollback identisch.
 
 ## manifest.json (Terminal)
 
@@ -82,14 +105,14 @@ Der Proxmox-Share ist der zentrale Ablageort für alle Firmware- und Software-Ar
 
 **Nodes** (GitHub Actions):
 ```bash
-# Binary bauen
-pio run -e rp2040_stable
-sha256sum .pio/build/rp2040/firmware.bin > firmware.sha256
-# Auf Share ablegen (via SSH/SCP oder Mount)
-scp firmware.bin proxmox:/share/nodes/stable/rp2040/v1.4.bin
-scp firmware.sha256 proxmox:/share/nodes/stable/rp2040/v1.4.sha256
+# Generic Binary bauen (keine device-spezifischen Flags)
+pio run -e generic
+sha256sum .pio/build/generic/firmware.bin > firmware.sha256
+# Auf Share ablegen (via SSH/SCP)
+scp .pio/build/generic/firmware.bin proxmox:/share/nodes/stable/RFID_BOX_legacy/v1.0.1.bin
+scp firmware.sha256 proxmox:/share/nodes/stable/RFID_BOX_legacy/v1.0.1.sha256
 # manifest.json aktualisieren
-ssh proxmox "update-manifest.sh nodes stable rp2040 1.4"
+ssh proxmox "update-node-manifest.sh stable RFID_BOX_legacy 1.0.1"
 ```
 
 **Terminals** (GitHub Actions):
@@ -109,11 +132,14 @@ ssh proxmox "update-manifest.sh terminals/3d-print-server stable 1.4"
 
 ## Wie Geräte den Share nutzen
 
-**Node** (im `OtaUpdateManager`):
+**Node** (im Firmware-OTA-Manager, beim Boot und alle 6h):
 ```
+GET /nodes/fleet.json
+→ eigene machine_id suchen → { channel, project } ermitteln
+→ nicht gefunden → kein Update (fail-safe)
 GET /nodes/manifest.json
-→ aktuelle Version mit laufender Version vergleichen
-→ neu? → Binary laden → sha256 prüfen → flashen → Neustart
+→ manifest[channel][project] → version, url, sha256
+→ project oder version verschieden? → Binary laden → sha256 prüfen → flashen → Neustart
 ```
 
 **Terminal** (Systemd-Timer, stündlich):
@@ -149,12 +175,31 @@ Drucker-IPs und PrusaLink API-Tokens liegen in einer eigenen Datei auf dem Share
 
 ---
 
+## Zugriffsschutz (nginx Basic Auth)
+
+Der Share ist per HTTP Basic Auth geschützt. nginx-Konfiguration (Ausschnitt):
+
+```nginx
+location /share/nodes/ {
+    auth_basic "nodes";
+    auth_basic_user_file /etc/nginx/.htpasswd_nodes;
+}
+```
+
+Credentials:
+- **Nodes (read-only):** `ota_share_user` / `ota_share_pass` – in `platformio.secrets.ini`, werden als Build-Flag in die Firmware gebacken
+- **CI (read-write via SCP):** SSH-Key, kein HTTP-Zugriff nötig
+
+---
+
 ## Was der Share nicht enthält
 
 | Kategorie | Wo es liegt |
 |-----------|------------|
 | Shared Secrets (`API_TOKEN`, `API_URL`) | Im SD-Image via GitHub Secrets gebacken (`/etc/smart-terminal/base.env`) |
 | Gerätespezifische Config (`TERMINAL_ID`) | Beim First-Boot über die Touch-UI eingeben |
+| Node-Identity (`machine_id`, `ota_hostname`) | In NVS (ESP32 Preferences) – beim USB-Erstflash geschrieben |
+| Share-Credentials (`ota_share_user/pass`) | In `platformio.secrets.ini` + GitHub Secrets, als Build-Flag in Firmware |
 
 ---
 
