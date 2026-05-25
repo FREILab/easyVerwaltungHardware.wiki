@@ -21,7 +21,7 @@ Kosten und Verfügbarkeit sind kritische Faktoren für die Skalierbarkeit im Ver
 
 ## Custom Hardware (Gezielte Eigenentwicklung)
 Eigenentwicklungen (Custom PCBs) werden dort eingesetzt, wo Standardkomponenten den Anforderungen an Formfaktor, EMV oder Sicherheit nicht genügen.
-*   **Fokus Machine Node:** Da wir hier Netzspannung (230V) auf engstem Raum schalten und eine kompakte Bauform benötigen, ist ein Custom-PCB auf Basis der RP2040-Architektur die gesetzte Lösung.
+*   **Fokus Machine Node:** Da wir hier Netzspannung (230V) auf engstem Raum schalten und eine kompakte Bauform benötigen, ist ein Custom-PCB auf Basis des **ESP32-S3-WROOM-1-N16R8** die gesetzte Lösung (genuine Espressif-Modul, PCB-Antenne integriert; RP2040/Pico W wurde verworfen — zu komplexes OTA, inkompatibler Stack).
 *   **Design-Vorgaben:** Eigenentwicklungen werden ausschließlich mit KiCad durchgeführt. Es ist auf ein klares Schaltungsdesign zu achten, das auch von Dritten ohne Einarbeitungszeit verstanden werden kann (saubere Beschriftung, klare Netznamen).
 *   **Bauteil-Dokumentation:** In den jeweiligen Unterordnern müssen exakte Bezugsquellen gepflegt werden, damit Ersatzteile auch nach Jahren identifizierbar sind.
 
@@ -40,11 +40,12 @@ Dieses Kapitel bietet einen Überblick über die drei Hardware-Einstiegsstufen d
 Der Machine Node ist das dezentrale Steuerungsmodul für die direkte Interaktion mit Endgeräten. Er ist für die Montage innerhalb oder unmittelbar an Maschinen konzipiert.
 
 *   **Kernaufgabe:** Authentifizierung via RFID, Schalten von Lasten (Relais) und Überwachung des Maschinenzustands (Präsenzerkennung).
-*   **Technische Basis:** RP2040-Architektur (C++ / PlatformIO). Die Nutzung der PIO-Einheiten (Programmable I/O) ermöglicht eine präzise, jitterfreie Ansteuerung der Peripherie und entlastet den Hauptprozessor für die Netzwerkkommunikation.
+*   **Technische Basis:** ESP32-S3-WROOM-1-N16R8 (C++ / PlatformIO + Arduino Framework), identischer Stack wie RFID_BOX_legacy — ArduinoOTA, WDT, WiFi-Reconnect out of the box.
 *   **Konnektivität:** Integration einer stabilen WLAN-Anbindung zur Kommunikation mit der easyVerwaltung API.
-*   **Aktueller Stand:** 
-  * **PoC (ESP32):** `hardware/RFIDBOX_Poc/` — KiCad-Schaltplan, CAD-Daten, BOM für die bestehende RFID-Box
-  * **Machine Node (RP2040):** In Entwicklung — Custom PCB mit 230V-Relais, Hutschienenmontage
+*   **Aktueller Stand:**
+  * **RFID_BOX_legacy:** ✅ Stabil, alle Nodes OTA-updatebar
+  * **MachineNode_legacy:** ✅ Stabil (ESP32-S3, PN532, PlatformIO)
+  * **Custom PCB (ESP32-S3):** 📋 Geplant — 230V-Relais, Hutschienenmontage, Strommessung (onboard + externes Interface)
 *   **Produktionsdaten:** Alle Schaltpläne und Gerber-Files liegen unter `./hardware/[Modul-Name]/production/`.
 
 **[Machine Node: Dokumentation & Entwicklung](machine-node-Dokumentation)**

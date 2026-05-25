@@ -24,8 +24,8 @@ Die Dokumentation ist in thematische Bereiche gegliedert, um einen schnellen Zug
 ### Projekt-Module
 
 *   **[Machine Node: Doku & Entwicklung](machine-node-Dokumentation)**: Das dezentrale Steuerungsmodul für Maschinen.
-*   **[RFID Door: Doku & Entwicklung](rfid-door-Dokumentation)**: Motorisierter Türriegel mit RFID-Auth; Arduino Uno R4 WiFi, PlatformIO-Migration geplant.
-*   **[Lasersaur HMI: Doku & Entwicklung](lasersaur-hmi-Dokumentation)**: Sensorik-Board für den Lasersaur (Temperaturen, Druck, Wasserdurchfluss); Arduino Mega, PlatformIO-Migration geplant.
+*   **[RFID Door: Doku & Entwicklung](rfid-door-Dokumentation)**: Motorisierter Türriegel mit RFID-Auth; `DOOR_legacy_ESPArdu` (RobotDyn ATmega328P + ESP8266) läuft stabil — `DOOR_easyVerwaltung` in Entwicklung.
+*   **[Lasersaur HMI: Doku & Entwicklung](lasersaur-hmi-Dokumentation)**: Sensorik-Board für den Lasersaur (Temperaturen, Druck, Wasserdurchfluss); `LASERSAUR_HMI_ESPArdu` (Mega2560 + ESP8266) implementiert, noch nicht getestet.
 *   **[Smart Terminal: Doku & Entwicklung](smart-terminal-Dokumentation)**: Das interaktive Hub für Werkstattbereiche.
 *   **[Smart Terminal - 3D-Print-Server](smart-terminal-3D-Print-Server)**: Spezialisierte Variante für die 3D-Drucker-Flotte.
 

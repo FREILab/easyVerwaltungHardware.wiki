@@ -1,20 +1,20 @@
 # RFID Door – Dokumentation und Entwicklung
 
-Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung. Historisch als Arduino-Sketch (`Programm.ino`); migriert zu PlatformIO auf Arduino Uno R4 WiFi mit WiFi-Konnektivität und OTA-Update-Fähigkeit.
+Steuerung eines motorisierten Türriegels mit RFID-Authentifizierung.
 
 ---
 
-## Überblick
+## Projektübersicht
 
-| Eigenschaft | Wert |
-|-------------|------|
-| **Plattform** | Arduino Uno R4 WiFi |
-| **Firmware-Pfad** | `firmware/projects/DOOR_legacy/` |
-| **Konnektivität** | WiFi (ESP32-S3 Koprozessor, `WiFiS3`) |
-| **Auth-API** | easyVerwaltung `check_key` (Legacy) |
-| **OTA** | ✅ ArduinoOTA über WiFi (direkte IP, kein mDNS) |
+| Eigenschaft | `DOOR_legacy_ESPArdu` | `DOOR_legacy` | `DOOR_easyVerwaltung` |
+|-------------|----------------------|---------------|----------------------|
+| **Plattform** | RobotDyn UNO+WiFi R3 (ATmega328P + ESP8266) | Arduino Uno R4 WiFi | Arduino Uno R4 WiFi |
+| **Firmware-Pfad** | `firmware/projects/DOOR_legacy_ESPArdu/` | `firmware/projects/DOOR_legacy/` | `firmware/projects/DOOR_easyVerwaltung/` |
+| **Konnektivität** | WiFi via ESP8266, OTA + Telnet-Debug | WiFi (onboard, direkte IP, kein mDNS) | WiFi (onboard, mDNS) |
+| **Auth-API** | Legacy | Legacy | easyVerwaltung |
+| **Status** | ✅ Stabil — [v1.0.0](https://github.com/FREILab/easyVerwaltungHardware/releases/tag/door-legacy-espardu%2Fv1.0.0) | Scheduled for Deletion | 🔧 In Entwicklung |
 
-> **Board-Upgrade abgeschlossen:** Arduino Uno + Ethernet-Shield wurde durch Arduino Uno R4 WiFi ersetzt. Ethernet-Shield entfällt. Erstflash per USB, danach OTA-fähig.
+> **Aktuelles Produktivsystem:** `DOOR_legacy_ESPArdu` (RobotDyn UNO+WiFi R3). `DOOR_legacy` (UNO R4 WiFi) war ein Zwischenschritt und wird nicht weiter betrieben.
 
 ---
 
@@ -159,11 +159,10 @@ Der ESP32-S3 WiFi-Koprozessor exponiert kein natives mDNS nach außen. Die Softw
 
 | Schritt | Projekt | Status | Details |
 |---------|---------|--------|---------|
-| Legacy Arduino-Sketch | — | ✅ Archiviert | `DOOR_legacy/Programm.ino`, Arduino Uno + Ethernet |
-| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | ✅ In Betrieb | WiFi statt Ethernet, ArduinoOTA, WDT, 24/7-stabil |
-| Tür 1 auf OTA-Firmware flashen | — | ✅ Abgeschlossen | In Beobachtungsphase — 24/7-Betrieb validieren |
-| Tür 2 auf OTA-Firmware flashen | — | 🟡 Nächster Schritt | Nach erfolgreicher Beobachtungsphase Tür 1 |
-| easyVerwaltung-API | `DOOR_easyVerwaltung` | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
+| Legacy Arduino-Sketch | — | ✅ Archiviert | Arduino Uno + Ethernet, proprietäre API |
+| PlatformIO + Uno R4 WiFi | `DOOR_legacy` | ✅ — Scheduled for Deletion | Zwischenschritt; abgelöst durch `DOOR_legacy_ESPArdu` |
+| Neues Tür-System (ATmega + ESP8266) | `DOOR_legacy_ESPArdu` | ✅ Abgeschlossen | RobotDyn UNO+WiFi R3, Legacy-API, OTA + Telnet, beide Türen — v1.0.0 |
+| easyVerwaltung-API | `DOOR_easyVerwaltung` | 🔧 In Entwicklung | UNO R4 WiFi, `POST /api/service/machine/login` |
 | Custom PCB | — | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
 ---

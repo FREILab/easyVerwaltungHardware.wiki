@@ -26,39 +26,37 @@
 | PlatformIO-Migration | ✅ Abgeschlossen | `firmware/projects/RFID_BOX_legacy/`, Secrets getrennt, CI/CD-fähig |
 | OTA-Integration | ✅ Abgeschlossen | `ArduinoOTA` aktiv, jeder Node hat eigenen OTA-Hostname |
 | IP → Hostname | ✅ Abgeschlossen | `SERVER_HOST` statt hardcoded IP, kein Reflash bei Server-Wechsel |
-| Alle RFID-Box-Nodes auf OTA-Firmware flashen | 🟡 Nächster Schritt | Alle physischen Geräte mit `RFID_BOX_legacy`-Firmware bespielen |
+| Alle RFID-Box-Nodes auf OTA-Firmware flashen | ✅ Abgeschlossen | Alle physischen Geräte laufen auf `RFID_BOX_legacy`-Firmware mit OTA + Telnet-Debug |
 | easyVerwaltung-API (`RFID_BOX_easyVerwaltung`) | 🔄 In Entwicklung | Erster Login-Durchlauf erfolgreich (`rfid-box/v0.1.0`), Health-Check serverseitig offen ([#60](https://github.com/FREILab/easyVerwaltung/issues/60)) |
 | OTA-Fleet-Management | 📋 Geplant | Manifest-Server, A/B-Updates, Channel-Rollouts |
 
-## RFID Door (Arduino Uno R4)
+## RFID Door
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
 | Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Uno + Ethernet, proprietäre API, `Programm.ino` archiviert |
-| PlatformIO-Migration (`DOOR_legacy`) | ✅ Abgeschlossen | Arduino Uno R4 WiFi, Ethernet-Shield entfällt, WiFi, Legacy-API |
-| OTA-Integration | ✅ Abgeschlossen | ArduinoOTA aktiv, WDT, WiFi-Reconnect, Blocking-Timeouts — 24/7-stabil |
-| Tür 1 auf OTA-Firmware flashen | ✅ Abgeschlossen | `DOOR_legacy`-Firmware, in Beobachtungsphase |
-| Tür 2 auf OTA-Firmware flashen | 🟡 Nächster Schritt | Nach erfolgreicher Beobachtungsphase Tür 1 |
-| easyVerwaltung-API (`DOOR_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, eigenes Projekt |
+| PlatformIO-Migration (`DOOR_legacy`, UNO R4 WiFi) | ✅ — Scheduled for Deletion | Abgelöst durch `DOOR_legacy_ESPArdu`; UNO R4 WiFi war Zwischenschritt |
+| Neues Tür-System (`DOOR_legacy_ESPArdu`) | ✅ Abgeschlossen | RobotDyn UNO+WiFi R3 (ATmega328P + ESP8266), Legacy-API, OTA + Telnet, beide Türen geflasht — [v1.0.0](https://github.com/FREILab/easyVerwaltungHardware/releases/tag/door-legacy-espardu%2Fv1.0.0) |
+| easyVerwaltung-API (`DOOR_easyVerwaltung`) | 🔧 In Entwicklung | UNO R4 WiFi, `POST /api/service/machine/login` |
 | Custom PCB | 📋 Geplant | Ersetzt Breadboard-Aufbau; Pin-Belegung zu finalisieren |
 
 ## Machine Node (ESP32-S3)
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
-| Dev-Kit aufbauen | 🔄 In Entwicklung | ESP32-S3-WROOM-1-N16R8 (Pins angelötet) + PN532 (SPI) verdrahten, PlatformIO-Grundgerüst |
-| OTA-Firmware (Phase 1) | 📋 Geplant | ArduinoOTA + WDT + WiFi-Reconnect — identisch zum RFID_BOX_legacy-Stack |
-| easyVerwaltung-API | 📋 Geplant | `POST /api/service/machine/login`, API-Client |
+| Dev-Kit aufbauen + OTA-Firmware (`MachineNode_legacy`) | ✅ Abgeschlossen | ESP32-S3-WROOM-1-N16R8, PN532 (SPI), ArduinoOTA + WDT + WiFi-Reconnect — stabil |
+| easyVerwaltung-API (`MachineNode_easyVerwaltung`) | 📋 Geplant | `POST /api/service/machine/login`, API-Client |
 | Custom PCB | 📋 Geplant | ESP32-S3-WROOM-1-N16R8, 230V-Relais, Hutschienenmontage |
 | OTA-Fleet-Management (Phase 2) | 📋 Geplant (zuletzt) | Manifest-Server, Kanal-Rollouts für 30 Nodes — erst wenn easyVerwaltung auf einem Node produktiv läuft |
 
-## Lasersaur HMI (Arduino Mega)
+## Lasersaur HMI
 
 | Meilenstein | Status | Details |
 |-------------|--------|---------|
-| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Mega + Ethernet2, proprietäre HTTP-POST API, `Lasersaur HMI_Software.ino` archiviert |
-| PlatformIO-Migration (`LASERSAUR_HMI_legacy`) | 🟡 Nächster Schritt | Arduino Mega, Ethernet2-Shield bleibt, Legacy-API, `SERVER_HOST` statt IP |
-| easyVerwaltung-API (`LASERSAUR_HMI_easyVerwaltung`) | 📋 Geplant | Giga R1 WiFi, OTA via ArduinoOTA, AVR-Timer neu implementieren |
+| Legacy Arduino-Sketch | ✅ Abgeschlossen | Arduino Mega + Ethernet2, proprietäre HTTP-POST API, archiviert |
+| PlatformIO-Migration (`LASERSAUR_HMI_legacy`) | ✅ Abgeschlossen | Arduino Mega + Ethernet-Shield, Legacy-API — stabil, noch nicht mit neuem Server getestet; wird durch `LASERSAUR_HMI_ESPArdu` ersetzt |
+| Neues HMI-Board (`LASERSAUR_HMI_ESPArdu`) | 🟡 Implementiert, nicht getestet | Mega2560 WiFi R3 (ATmega2560 + ESP8266), Legacy-API, OTA + Telnet-Debug |
+| easyVerwaltung-API (`LASERSAUR_HMI_easyVerwaltung`) | 🔧 In Entwicklung | Arduino Giga R1 WiFi (onboard), OTA |
 
 ## Smart Terminal
 
@@ -106,9 +104,9 @@ flowchart TB
 %%{init: {'themeVariables': {'fontSize': '16px', 'width': '100%', 'maxWidth': '800px'}, 'flowchart': {'direction': 'TB'}}}%%
 flowchart TB
     subgraph RFID_Box [RFID Box · ESP32]
-        ota["✅ OTA + Hostname"] --> eflash["🟡 Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["🔄 easyVerwaltung API\n(Login ✅, Health-Check offen)"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
+        ota["✅ OTA + Hostname"] --> eflash["✅ Nodes flashen"] --> ms(["🎯 easyVerwaltung"]) --> easy["🔄 easyVerwaltung API\n(Login ✅, Health-Check offen)"] --> heart["Heartbeat"] --> fleet["Fleet Migration"] --> manifest["Manifest Server"] --> pullota["Pull-OTA Rollout"]
         style ota     fill:#22c55e,color:#fff,stroke:#16a34a
-        style eflash  fill:#f59e0b,color:#fff,stroke:#d97706
+        style eflash  fill:#22c55e,color:#fff,stroke:#16a34a
         style ms      fill:#6366f1,color:#fff,stroke:#4f46e5
         style easy    fill:#3b82f6,color:#fff,stroke:#2563eb
     end

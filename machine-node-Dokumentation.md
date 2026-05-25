@@ -19,6 +19,7 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 
 * Authentifizierung von Nutzern via RFID.
 * Sichere Lastfreigabe ueber Relaisstufe.
+* Erfassung von Maschinenstunden über Strommessung.
 * Fail-Safe Verhalten bei API-/Netzwerk- oder Firmware-Fehlern.
 
 ---
@@ -36,6 +37,9 @@ Der Machine Node ist das dezentrale Embedded-Modul zur sicheren Freischaltung vo
 * **Firmware-Prinzip:** Klare Zustandslogik mit Watchdog-Absicherung.
 * **Backend-Kopplung:** Stateless Validierung gegen easyVerwaltung-API.
 * **Wartung:** Einheitliche Firmware-Basis plus konfigurierbare Geraeteparameter.
+* **Strommessung:** Zwei Varianten je nach Maschinentyp:
+  * **Onboard** — für kleine Lasten (230V, z.B. 3D-Drucker), Sensor direkt auf der Platine.
+  * **Extern** — Interface für Remote-Stromwandler an 400V-Geräten (Drehstrom), Sensor sitzt an der Maschine und wird per Kabel angebunden.
 
 ---
 
@@ -54,19 +58,21 @@ firmware/
 │   │   ├── include/secret.h           #   Credentials (gitignoriert)
 │   │   └── platformio.ini
 │   │
-│   ├── RFID_BOX_easyVerwaltung/       # ⚠️ Implementiert, ungetestet (ESP32, neue API)
+│   ├── RFID_BOX_easyVerwaltung/       # 🧪 Getestet, Server nicht in Production (ESP32, neue API)
 │   │   ├── src/main.cpp
 │   │   ├── include/settings.h
 │   │   └── platformio.ini
 │   │
-│   ├── DOOR_legacy/                   # ✅ Läuft produktiv (Arduino Uno R4 WiFi, OTA, WDT, 24/7-stabil)
+│   ├── DOOR_legacy/                   # 🗑 Scheduled for Deletion (Arduino Uno R4 WiFi — abgelöst durch ESPArdu)
 │   │   ├── src/main.cpp
 │   │   ├── include/settings.h
 │   │   └── platformio.ini
 │   │
-│   ├── DOOR_easyVerwaltung/           # 📋 Geplant (Arduino Uno R4, neue API)
+│   ├── DOOR_legacy_ESPArdu/           # ✅ Stabil v1.0.0 (RobotDyn ATmega328P + ESP8266, OTA + Telnet)
 │   │
-│   └── MachineNode_legacy/            # 🔄 In Entwicklung (ESP32-S3, PlatformIO)
+│   ├── DOOR_easyVerwaltung/           # 🔧 In Entwicklung (Arduino Uno R4, neue API)
+│   │
+│   └── MachineNode_legacy/            # ✅ Stabil (ESP32-S3, PlatformIO, OTA)
 │       ├── src/
 │       │   └── main.cpp               #   Arduino-Sketch (WiFi, OTA, State Machine, PN532)
 │       ├── include/
