@@ -16,7 +16,7 @@ Sitzt zwischen Netzstecker und Maschine und schaltet nach RFID-Login frei. Ca. 3
 | Leser | MFRC522 | PN532 (SPI) |
 | Firmware | `RFID_BOX_legacy` (Legacy-API), `RFID_BOX_easyVerwaltung` | `MachineNode_legacy`, `MachineNode_easyVerwaltung` |
 | Platine | `hardware/projects/RFID_BOX_Legacy` | `hardware/projects/RFID_BOX` (RFID-Board, IO-Boards 230 V / 24 V) |
-| Status | Im Betrieb, alle Boxen per OTA aktualisierbar | In Entwicklung |
+| Status | ✅ Im Betrieb, alle Boxen per OTA aktualisierbar | In Entwicklung |
 
 „Machine Node“ war der Arbeitsname der neuen Generation, daher die Ordnernamen `MachineNode_*`.
 
@@ -40,7 +40,7 @@ Abläufe im Detail: [User Stories](rfid-box-User-Stories).
 
 | Phase | Mechanismus | Status |
 |---|---|---|
-| 1 | ArduinoOTA per `pio run -e <gerät>_ota -t upload` | Aktiv |
+| 1 | ArduinoOTA per `pio run -e <gerät>_ota -t upload` | ✅ Aktiv |
 | 2 | Manifest-Server, Geräte holen Updates selbst (Kanäle canary, beta, stable) | Geplant, Plan in `OTA_FLEET_PLAN.md` |
 
 Rollback: altes Environment erneut flashen, notfalls USB vor Ort (unter 5 min). Ersatz: 3–5 vorbereitete Boards vorhalten.

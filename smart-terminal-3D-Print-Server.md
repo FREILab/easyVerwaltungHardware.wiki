@@ -9,10 +9,10 @@ Das Smart Terminal ist die Geräteklasse für Werkstattbereiche mit Touch-Bedien
 
 | Bereich | Status |
 |---|---|
-| Docker-Stack (backend, ui, device-agent), Kiosk auf Pi 5 + 5" DSI | Läuft im Demo-Betrieb (`main`) |
-| PrusaLink-Emulation, `.gcode`/`.bgcode`-Parser, Queue | Fertig |
-| Weiterleitung an echte Drucker (PrusaLink-Client) | Fertig |
-| Abrechnung und Einweisungsprüfung über easyVerwaltung | Fertig auf `feature/smartterminal-easyverwaltung-live` (Draft-PR #14), gegen Testinstanz getestet |
+| Docker-Stack (backend, ui, device-agent), Kiosk auf Pi 5 + 5" DSI | ✅ Läuft im Demo-Betrieb (`main`) |
+| PrusaLink-Emulation, `.gcode`/`.bgcode`-Parser, Queue | ✅ Fertig |
+| Weiterleitung an echte Drucker (PrusaLink-Client) | ✅ Fertig |
+| Abrechnung und Einweisungsprüfung über easyVerwaltung | ✅ Fertig auf `feature/smartterminal-easyverwaltung-live` (Draft-PR #14), gegen Testinstanz getestet |
 | PN532, LED, Buzzer im device-agent | Offen |
 | SD-Image und OTA-Publishing | Vorbereitet, Workflows deaktiviert |
 
