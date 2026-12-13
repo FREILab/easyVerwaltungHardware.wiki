@@ -15,10 +15,6 @@ Für neue Mitwirkende. Werkzeuge, Repo-Struktur und Einrichtung stehen in der [R
 - Keine Tests an 230 V ohne qualifizierte Aufsicht.
 - PR-Beschreibung: Was, warum, wie getestet, Risiko/Rollback.
 
-## Erster Beitrag (ca. 60 min)
-
-Einen kleinen Text- oder Dialog-Fix in der Terminal-UI umsetzen, lokal per `docker compose up` prüfen, Screenshot in den PR. So läuft einmal der ganze Weg von Clone bis Review.
-
 ## Hilfe
 
 Blocker früh melden. Bei Embedded-Themen mit jemand Erfahrenem pairen.
