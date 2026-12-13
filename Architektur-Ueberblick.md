@@ -1,53 +1,39 @@
-# Architektur-Überblick
+# Architektur
 
-Die Architektur der easyVerwaltung Hardware basiert auf Prinzipien, die einen stabilen Betrieb in einer rauen Werkstattumgebung sowie eine langfristige Wartbarkeit durch wechselnde Teams garantieren sollen. Jede Design-Entscheidung wurde unter dem Aspekt der industriellen Zuverlässigkeit getroffen.
+Leitlinien für alle Geräte: 24/7-Betrieb in der Werkstatt, wartbar durch wechselnde Ehrenamtliche.
 
----
+## Prinzipien
 
-## 24/7 Zuverlässigkeit und Stabilität
+| Prinzip | Umsetzung |
+|---|---|
+| Zuverlässigkeit | Watchdog, State Machine, kein Blockieren bei Netzproblemen. Im Fehlerfall sicherer Zustand: Relais offen, Maschine aus. |
+| Stateless Hardware | Nutzer, Berechtigungen, Preise liegen in easyVerwaltung. Geräte setzen nur die API-Antwort um. |
+| Wenig Spezialwissen | Verbreitete Technik (PlatformIO/C++, Docker, REST, KiCad). Gerätespezifisches steht in Konfiguration, nicht im Code. |
+| Eine Quelle | Code, Platinen und Doku im Repo [easyVerwaltungHardware](https://github.com/FREILab/easyVerwaltungHardware). Änderungen per Pull Request. |
+| OTA | Bei ca. 30 Geräten Pflicht. Jedes Gerät meldet seine Version an easyVerwaltung. |
+| Standardteile | Steckbare Module statt Festverlöten, Custom-PCB nur wo Sicherheit, EMV oder Bauform es verlangen. |
+| 230 V und EMV | Kriech- und Luftstrecken einhalten, Filter und Layout gegen Einstreuung großer Maschinen. Details in den Layoutregeln der RFID-Box im Repo. |
 
-Die Hardware-Komponenten sind für den Dauerbetrieb (24/7, 365 Tage im Jahr) ausgelegt. Ein Ausfall der Zugangskontrolle blockiert unmittelbar den Werkstattbetrieb, weshalb Stabilität oberste Priorität hat.
+## Geräteklassen
 
-*   **Software-Robustheit:** Die Firmware ist so konzipiert, dass sie Speicherlecks vermeidet und auch bei instabilen Netzwerkverbindungen nicht blockiert.
-*   **Hardware-Watchdogs:** Zur Absicherung gegen unvorhergesehene Software-Hänger werden Hardware-Watchdogs eingesetzt, die das System im Notfall autonom neu starten.
-*   **Fehlertoleranz:** Das System unterscheidet zwischen kritischen Fehlern und temporären Störungen und wechselt immer in den für den jeweiligen Kontext sichersten Zustand.
+| Klasse | Basis | Beispiele |
+|---|---|---|
+| Embedded | ESP32 / ESP32-S3 / Arduino, PlatformIO | [RFID-Box](rfid-box-Dokumentation), Tür, Lasersaur-HMI |
+| Smart Terminal | Raspberry Pi, Docker, Web-UI im Kiosk | [3D-Print-Server](smart-terminal-3D-Print-Server) |
 
----
+Projektliste mit Status: [README im Repo](https://github.com/FREILab/easyVerwaltungHardware#readme).
 
-## Standardisierung vs. Fluktuation
+## API zu easyVerwaltung
 
-Ein Kernproblem ehrenamtlicher oder wechselnder Strukturen ist der Wissensverlust bei personellen Veränderungen. Die Architektur begegnet diesem "Bus-Faktor" durch strikte Standardisierung.
+| | Legacy | Neu |
+|---|---|---|
+| Aufruf | `GET /machine_try_login/{token}/{name}/{id}/{uid}` | `POST /api/service/machine/login` (JSON) |
+| Auth | Token in der URL | `X-Service-Token` im Header |
+| Modi | – | `heartbeat` (Karte liegt dauerhaft an), `single` (einmalig) |
+| Nutzer | `RFID_BOX_legacy`, `*_legacy` | `*_easyVerwaltung`, Smart Terminal |
 
-*   **Einheitliche Code-Basis:** Alle Machine Nodes nutzen denselben Kern-Code. Gerätespezifische Unterschiede werden ausschließlich über Konfigurationsdateien definiert.
-*   **Minimierung von Spezialwissen:** Durch die Verwendung weit verbreiteter Standards (C++, Docker, REST) wird die Einarbeitungszeit für neue Supporter minimiert.
-*   **Zentrales Management:** Alle projektrerelevanten Daten (Code, Platinen-Designs, Dokumentation) werden zentral in einem Repository verwaltet, um "Wissens-Inseln" zu verhindern.
+Spezifikation: [machine-service.md](https://github.com/FREILab/easyVerwaltung/blob/test/docs/integrations/machine-service.md) und [payment-service.md](https://github.com/FREILab/easyVerwaltung/blob/test/docs/integrations/payment-service.md) im easyVerwaltung-Repo.
 
----
+## Build und CI
 
-## Erweiterbarkeit und Modulares Design
-
-Das System ist nicht als statisches Produkt, sondern als wachsende Infrastruktur gedacht. Der modulare Aufbau stellt sicher, dass neue Anforderungen integriert werden können.
-
-*   **Zentrale Datenverwaltung (Stateless Hardware):** Um maximale Flexibilität zu gewährleisten, sind die Geräte "stateless". Variable Daten wie Nutzerdatenbanken, Schraubenpreise oder Filamentkosten werden niemals in der Hardware einprogrammiert. Diese Informationen liegen zentral auf dem Server (easyVerwaltung) und werden via API abgefragt.
-*   **Over-The-Air Updates (OTA):** Bei einer Flotte von 30+ Geräten ist der physische Zugriff für Wartungszwecke nicht skalierbar. OTA-Updates sind daher essenzieller Bestandteil der Architektur. Neue Features und Sicherheitsupdates werden zentral ausgerollt.
-*   **Software-Kapselung:** Die Trennung von hardwarenaher Steuerung (Firmware) und logischer Verarbeitung (Docker-Container) erlaubt unabhängige Updates.
-
----
-
-## Automatisierung via Continuous Integration (GitHub Actions)
-
-Um das Risiko lokaler Fehlkonfigurationen auszuschließen, wird der Build-Prozess vollständig in die Cloud verlagert.
-
-*   **GitHub Actions als Build-Instanz:** Die Erstellung der Binärdateien und Container-Images findet ausschließlich über GitHub Actions statt. Dies stellt sicher, dass jedes Artefakt in einer sauberen, vordefinierten Umgebung gebaut wird, die für jeden Entwickler identisch ist.
-*   **Single Source of Truth:** Nur Code, der die automatisierten Builds und Tests auf GitHub erfolgreich durchläuft, gilt als verifiziert. Wir verlassen uns nicht auf lokale Builds ("Works on my machine"), da diese durch individuelle Betriebssystem-Konfigurationen oder Compiler-Versionen korrumpiert sein können.
-*   **Automatisierte Dokumentation:** Auch die technische Dokumentation (z. B. Doxygen) wird bei jedem Push automatisch durch die CI-Pipeline aktualisiert, um sicherzustellen, dass Wiki und Code-Stand niemals auseinanderlaufen.
-
----
-
-## Sicherheit und EMV-Design (Elektromagnetische Verträglichkeit)
-
-Da die Geräte in direkter Nähe zu leistungsstarken Elektromotoren und Frequenzumrichtern betrieben werden, ist der Schutz vor Störungen essenziell.
-
-*   **230V-Isolation:** Strenge Einhaltung von Kriech- und Luftstrecken auf den PCBs zur Trennung von Niederspannung und Niedervolt.
-*   **EMV-Maßnahmen:** Einsatz von Filtern, Schirmung und optimiertem Layer-Design auf den Platinen, um Fehlauslösungen durch induktive oder kapitive Einstreuungen (z. B. durch Anlaufen großer Maschinen) zu verhindern.
-*   **Sicherer Zustand (Fail-Safe):** Bei Stromausfall oder Systemabsturz fallen alle Last-Relais automatisch in den geöffneten Zustand (Maschine aus), um unkontrollierte Wiederanläufe zu verhindern.
+Artefakte werden in GitHub Actions gebaut. `main` ist der Stand im Betrieb und gegen Löschen und Force-Push geschützt.
