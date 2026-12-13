@@ -1,6 +1,6 @@
 # easyVerwaltung Hardware — Wiki
 
-Ziel: ein RFID-Tag für alle vernetzten Dienste im Verein, von der Tür über die Maschinenfreigabe bis zur Materialabrechnung. Einheitliche, wartbare Geräte statt Insellösungen.
+Ziel: gemeinsam und einheitlich entwickelte Hardware für den Verein: Tür, Maschinenfreigabe, Terminals. Gleiche Bauteile, gleicher Firmware-Stack, eine API zu easyVerwaltung, wartbar durch wechselnde Ehrenamtliche statt Insellösungen.
 
 Projektliste, Status und Repo-Struktur: [README im Repo](https://github.com/FREILab/easyVerwaltungHardware#readme).
 
